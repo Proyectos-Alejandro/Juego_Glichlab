@@ -3,13 +3,14 @@
 import pyxel
 
 
-_FIRST_SOUND_ID = 40
+_FIRST_SOUND_ID = 39
 _FIRST_CHANNEL = 1  # El canal 0 queda reservado para la música de fondo.
 _CHANNEL_COUNT = 3
 
 _SOUND_MML = {
     "ui_move": "t200 @1 o4 q4 l32 v5 c e",
     "ui_confirm": "t180 @1 o4 q7 l16 v6 c e g c",
+    "fighter_change": "t170 @1 o3 q7 l16 v7 c e g >c",
     "punch": "t200 @0 o2 q3 l16 v7 c >g <c",
     "kick": "t180 @2 o2 q3 l16 v7 f >c <f",
     "hit": "t210 @3 o2 q2 l32 v6 c c",

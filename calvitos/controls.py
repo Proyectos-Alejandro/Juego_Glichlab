@@ -74,8 +74,8 @@ class ControlBindings:
     """Guarda dos mapas de acciones y los persiste fuera del repositorio."""
 
     def __init__(self) -> None:
-        self.players = [dict(DEFAULT_P1), dict(DEFAULT_P2_NUMPAD)]
-        self.p2_layout = "numpad"
+        self.players = [dict(DEFAULT_P1), dict(DEFAULT_P2_NO_NUMPAD)]
+        self.p2_layout = "no_numpad"
         self.path = Path.home() / ".calvete_y_sus_calvitos_controls.json"
         self.load()
 
@@ -91,6 +91,19 @@ class ControlBindings:
                     key_label = raw_map.get(action)
                     if key_label in LABEL_TO_KEY:
                         self.players[player_index][action] = LABEL_TO_KEY[key_label]
+                if (
+                    player_index == 1
+                    and data.get("p2_layout") == "numpad"
+                    and all(
+                        raw_map.get(action) == KEY_TO_LABEL[key]
+                        for action, key in DEFAULT_P2_NUMPAD.items()
+                        if action != "interact"
+                    )
+                ):
+                    self.players[1] = dict(DEFAULT_P2_NO_NUMPAD)
+                    self.p2_layout = "no_numpad"
+                    self.save()
+                    return
             self.p2_layout = data.get("p2_layout", "custom")
             # Los perfiles anteriores no incluyen la acción de interacción.
             for player_index in range(2):
@@ -172,9 +185,6 @@ class ControlBindings:
 
     def restore_defaults(self) -> None:
         self.players[0] = dict(DEFAULT_P1)
-        if self.p2_layout == "no_numpad":
-            self.players[1] = dict(DEFAULT_P2_NO_NUMPAD)
-        else:
-            self.p2_layout = "numpad"
-            self.players[1] = dict(DEFAULT_P2_NUMPAD)
+        self.players[1] = dict(DEFAULT_P2_NO_NUMPAD)
+        self.p2_layout = "no_numpad"
         self.save()

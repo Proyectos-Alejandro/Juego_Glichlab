@@ -6,18 +6,18 @@ Juego de lucha local para dos personas, creado con Python y Pyxel. Es un prototi
 
 Los dos jugadores comparten teclado. Puedes cambiar cada tecla desde **Controles** en el menú y guardar el cambio para próximas sesiones.
 
-| Acción | Jugador 1 | Jugador 2 (teclado numérico) |
+| Acción | Jugador 1 | Jugador 2 (sin teclado numérico) |
 |---|---|---|
-| Moverse | A / D | Flechas izquierda / derecha |
-| Saltar | W | Flecha arriba |
-| Agacharse | S | Flecha abajo |
-| Puñetazo | F | Num 1 |
-| Patada | G | Num 2 |
-| Especial | H | Num 3 |
-| Defender | Shift izquierdo | Num 0 |
-| Interactuar | E | Num 4 |
+| Moverse | A / D | J / L |
+| Saltar | W | I |
+| Agacharse | S | K |
+| Puñetazo | F | U |
+| Patada | G | O |
+| Especial | H | P |
+| Defender | Shift izquierdo | Shift derecho |
+| Interactuar | E | M |
 
-Para un teclado sin teclado numérico, pulsa **Tab** en la pantalla de controles para cambiar el esquema del jugador 2: **I / J / K / L** para moverse, **U / O** para atacar, **P** para el especial, **Shift derecho** para defender y **M** para interactuar. También puedes reasignar cada acción individualmente.
+El jugador 2 usa por defecto **J / L** para moverse, **I** para saltar, **K** para agacharse, **U / O** para atacar, **P** para el especial, **Shift derecho** para defender y **M** para interactuar. En la pantalla de controles, pulsa **Tab** para alternar al esquema con teclado numérico. También puedes reasignar cada acción individualmente.
 
 En selección de luchador, cada jugador se mueve con sus teclas izquierda/derecha y confirma con su puñetazo. En la galería de mapas, izquierda/derecha recorre columnas y salto/agacharse cambia de fila; cada jugador confirma con su puñetazo. Ambos deben confirmar el mismo mapa. **Esc** vuelve a la pantalla anterior y, durante el combate, abre la pausa. El menú se navega con flechas y Enter.
 
@@ -58,7 +58,7 @@ Las hojas de `calvitos/assets/sprites/` tienen 256 × 256 píxeles. Cada una con
 
 La música está en `calvitos/assets/music/`: `menu_theme.ogg` se usa fuera del combate, `fight_maps_1_4.ogg` en los cuatro primeros mapas y `fight_maps_5_8.ogg` en los cuatro últimos. La pausa y sus controles mantienen la pista del mapa actual.
 
-Los efectos de sonido se sintetizan con Pyxel y usan canales separados de la música para no interrumpirla. Incluyen navegación y confirmación de menús, saltos, puñetazos, patadas, impactos, bloqueos, KO y un sonido propio para cada especial.
+Los efectos de sonido se sintetizan con Pyxel y usan canales separados de la música para no interrumpirla. Incluyen navegación y confirmación de menús, cambio de luchador, saltos, puñetazos, patadas, impactos, bloqueos, KO y un sonido propio para cada especial.
 
 Las poses incluyen reposo, pasos, salto, agacharse, guardia, puñetazo, patada, especial, impacto y caída. Los pasos se reproducen en sentido inverso al retroceder. Los efectos especiales se dibujan durante el combate con partículas animadas.
 

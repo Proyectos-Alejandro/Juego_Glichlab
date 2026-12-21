@@ -28,10 +28,10 @@ class SelectionScreen:
                 continue
             if app.bindings.just_pressed(player, "left"):
                 self.picks[player] = (self.picks[player] - 1) % len(FIGHTERS)
-                play_sfx(app, "ui_move")
+                play_sfx(app, "fighter_change")
             elif app.bindings.just_pressed(player, "right"):
                 self.picks[player] = (self.picks[player] + 1) % len(FIGHTERS)
-                play_sfx(app, "ui_move")
+                play_sfx(app, "fighter_change")
             if app.bindings.just_pressed(player, "punch"):
                 self.locked[player] = True
                 play_sfx(app, "ui_confirm")
