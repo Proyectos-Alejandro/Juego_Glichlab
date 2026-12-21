@@ -2,17 +2,21 @@
 
 import pyxel
 
+from ..arena import ArenaState
+from ..arena_drawing import draw_arena_effects, draw_arena_objects
 from ..components import Fighter, reset_fighter
 from ..content import FIGHTERS, STAGES
 from ..drawing import draw_centered, draw_fight_hud, draw_fighter, draw_panel, draw_stage
 from ..effect_drawing import draw_effects, draw_projectiles
 from ..systems import read_player_inputs, update_animation, update_combat, update_movement
+from ..systems.arena import update_arena
 
 
 class FightScreen:
     def __init__(self, p1_index: int, p2_index: int, stage_index: int | None = None) -> None:
         self.picks = (p1_index, p2_index)
         self.stage_index = (p1_index + p2_index) % len(STAGES) if stage_index is None else stage_index
+        self.arena = ArenaState(STAGES[self.stage_index].kind)
         self.fighters = [
             Fighter(FIGHTERS[p1_index], 0, 94.0, 166.0, 1),
             Fighter(FIGHTERS[p2_index], 1, 290.0, 166.0, -1),
@@ -51,6 +55,7 @@ class FightScreen:
                 self.round_number += 1
                 reset_fighter(self.fighters[0], 94.0, 1)
                 reset_fighter(self.fighters[1], 290.0, -1)
+                self.arena.reset_round()
                 self.timer_frames = 60 * 60
                 self.phase = "intro"
                 self.phase_timer = 85
@@ -58,6 +63,7 @@ class FightScreen:
 
         read_player_inputs(self.fighters, app.bindings)
         update_movement(self.fighters)
+        update_arena(self.arena, self.fighters)
         update_combat(self.fighters)
         update_animation(self.fighters)
         self.timer_frames -= 1
@@ -99,12 +105,14 @@ class FightScreen:
 
     def draw(self, app) -> None:
         draw_stage(self.stage_index)
+        draw_arena_objects(self.arena)
         draw_fight_hud(self.fighters, self.round_number, self.wins, self.timer_frames)
         draw_effects(self.fighters, foreground=False)
         draw_fighter(self.fighters[0])
         draw_fighter(self.fighters[1])
         draw_projectiles(self.fighters)
         draw_effects(self.fighters, foreground=True)
+        draw_arena_effects(self.arena, self.fighters, app.bindings)
         if self.phase == "intro":
             draw_panel(44, 53, 296, 50, 1)
             if self.phase_timer > 35:

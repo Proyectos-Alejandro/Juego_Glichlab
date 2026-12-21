@@ -3,6 +3,10 @@
 from ..components import Fighter
 
 
+def scaled_damage(damage: int, boosted: bool) -> int:
+    return max(1, round(damage * 1.35)) if boosted else damage
+
+
 def melee_connects(attacker: Fighter, defender: Fighter, kind: int) -> bool:
     distance = (defender.x - attacker.x) * attacker.facing
     vertical_distance = abs(defender.foot_y - attacker.foot_y)
@@ -29,7 +33,8 @@ def projectile_connects(projectile, defender: Fighter) -> bool:
 
 
 def apply_hit(
-    attacker: Fighter, defender: Fighter, damage: int, push: float, push_direction: int | None = None
+    attacker: Fighter, defender: Fighter, damage: int, push: float,
+    push_direction: int | None = None, boosted: bool | None = None,
 ) -> None:
     direction = attacker.facing if push_direction is None else push_direction
     if defender.health.current <= 0:
@@ -38,7 +43,8 @@ def apply_hit(
         defender.combat.counter_timer = 0
         effect = defender.combat.effect
         effect.duration = min(effect.duration, effect.age + 6)
-        attacker.health.current -= defender.spec.special_damage
+        attacker.health.current -= scaled_damage(defender.spec.special_damage, defender.combat.attack_boosted)
+        defender.combat.attack_boosted = False
         if attacker.health.current < 0:
             attacker.health.current = 0
         attacker.combat.hurt_timer = 18
@@ -47,6 +53,7 @@ def apply_hit(
         attacker.movement.on_ground = False
         return
 
+    damage = scaled_damage(damage, attacker.combat.attack_boosted if boosted is None else boosted)
     if attacker.spec.ability_kind == "comeback" and attacker.health.current <= attacker.health.maximum * 0.35:
         damage = int(damage * 1.25)
     guarded = (

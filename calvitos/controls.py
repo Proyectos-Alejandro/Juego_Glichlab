@@ -15,6 +15,7 @@ ACTIONS = (
     ("kick", "Patada"),
     ("special", "Especial"),
     ("guard", "Defender"),
+    ("interact", "Interactuar"),
 )
 
 KEY_CANDIDATES = (
@@ -53,16 +54,19 @@ DEFAULT_P1 = {
     "left": pyxel.KEY_A, "right": pyxel.KEY_D, "jump": pyxel.KEY_W,
     "down": pyxel.KEY_S, "punch": pyxel.KEY_F, "kick": pyxel.KEY_G,
     "special": pyxel.KEY_H, "guard": pyxel.KEY_LSHIFT,
+    "interact": pyxel.KEY_E,
 }
 DEFAULT_P2_NUMPAD = {
     "left": pyxel.KEY_LEFT, "right": pyxel.KEY_RIGHT, "jump": pyxel.KEY_UP,
     "down": pyxel.KEY_DOWN, "punch": pyxel.KEY_KP_1, "kick": pyxel.KEY_KP_2,
     "special": pyxel.KEY_KP_3, "guard": pyxel.KEY_KP_0,
+    "interact": pyxel.KEY_KP_4,
 }
 DEFAULT_P2_NO_NUMPAD = {
     "left": pyxel.KEY_J, "right": pyxel.KEY_L, "jump": pyxel.KEY_I,
     "down": pyxel.KEY_K, "punch": pyxel.KEY_U, "kick": pyxel.KEY_O,
     "special": pyxel.KEY_P, "guard": pyxel.KEY_RSHIFT,
+    "interact": pyxel.KEY_M,
 }
 
 
@@ -88,6 +92,21 @@ class ControlBindings:
                     if key_label in LABEL_TO_KEY:
                         self.players[player_index][action] = LABEL_TO_KEY[key_label]
             self.p2_layout = data.get("p2_layout", "custom")
+            # Los perfiles anteriores no incluyen la acción de interacción.
+            for player_index in range(2):
+                raw_map = raw_players[player_index] if player_index < len(raw_players) else {}
+                if "interact" in raw_map:
+                    continue
+                used = {
+                    key for index, player in enumerate(self.players)
+                    for action, key in player.items() if action != "interact" or index != player_index
+                }
+                preferred = (pyxel.KEY_M if player_index == 1 and self.p2_layout == "no_numpad"
+                             else self.players[player_index]["interact"])
+                self.players[player_index]["interact"] = next(
+                    (key for key in (preferred, *(key for _, key in KEY_CANDIDATES)) if key not in used),
+                    preferred,
+                )
         except (OSError, ValueError, TypeError, AttributeError):
             return
 

@@ -12,6 +12,9 @@ def _start_attack(fighter: Fighter, defender: Fighter, kind: int) -> None:
     combat.attack_timer = 1
     combat.attack_has_hit = False
     combat.attack_hits = 0
+    combat.attack_boosted = fighter.buffs.power_charges > 0
+    if combat.attack_boosted:
+        fighter.buffs.power_charges -= 1
     if kind == 1:
         combat.attack_cooldown = max(10, int(16 * 1.65 / spec.speed))
         return
@@ -51,6 +54,7 @@ def _start_attack(fighter: Fighter, defender: Fighter, kind: int) -> None:
             projectile.velocity_x *= 1.15
             projectile.life += 8
         projectile.color = spec.trim_color
+        projectile.boosted = combat.attack_boosted
 
 
 def _update_projectile(attacker: Fighter, defender: Fighter) -> None:
@@ -63,7 +67,8 @@ def _update_projectile(attacker: Fighter, defender: Fighter) -> None:
         projectile.active = False
         return
     if projectile_connects(projectile, defender):
-        apply_hit(attacker, defender, projectile.damage, 1.3)
+        direction = 1 if projectile.velocity_x > 0 else -1
+        apply_hit(attacker, defender, projectile.damage, 1.3, direction, projectile.boosted)
         projectile.active = False
 
 
@@ -142,6 +147,8 @@ def update_combat(fighters: list[Fighter]) -> None:
             combat.hurt_timer -= 1
         if combat.counter_timer > 0:
             combat.counter_timer -= 1
+            if combat.counter_timer == 0:
+                combat.attack_boosted = False
 
         if combat.attack_timer > 0:
             if combat.attack_kind == 1 and not combat.attack_has_hit and combat.attack_timer >= 4:
@@ -165,6 +172,7 @@ def update_combat(fighters: list[Fighter]) -> None:
             if combat.attack_timer > duration:
                 combat.attack_timer = 0
                 combat.attack_kind = 0
+                combat.attack_boosted = False
 
         if combat.attack_timer == 0 and combat.attack_cooldown == 0:
             if attacker.health.current > 0 and combat.hurt_timer == 0:

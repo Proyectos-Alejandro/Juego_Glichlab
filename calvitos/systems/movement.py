@@ -17,7 +17,8 @@ def update_movement(fighters: list[Fighter]) -> None:
         if fighter.health.current <= 0:
             movement.x_velocity = 0.0
         elif intent.horizontal and not (intent.guard and movement.on_ground):
-            movement.x_velocity = intent.horizontal * movement.speed
+            multiplier = 1.35 if fighter.buffs.speed_timer > 0 else 1.0
+            movement.x_velocity = intent.horizontal * movement.speed * multiplier
         else:
             movement.x_velocity *= 0.68
             if -0.18 < movement.x_velocity < 0.18:

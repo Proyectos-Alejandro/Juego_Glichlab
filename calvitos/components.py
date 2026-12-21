@@ -26,6 +26,7 @@ class InputIntent:
     punch_pressed: bool = False
     kick_pressed: bool = False
     special_pressed: bool = False
+    interact_pressed: bool = False
 
 
 @dataclass(slots=True)
@@ -52,6 +53,13 @@ class ProjectileComponent:
     life: int = 0
     damage: int = 0
     color: int = 10
+    boosted: bool = False
+
+
+@dataclass(slots=True)
+class BuffComponent:
+    power_charges: int = 0
+    speed_timer: int = 0
 
 
 @dataclass(slots=True)
@@ -90,6 +98,7 @@ class CombatComponent:
     hurt_timer: int = 0
     counter_timer: int = 0
     passive_timer: int = 0
+    attack_boosted: bool = False
     projectile: ProjectileComponent = field(default_factory=ProjectileComponent)
     effect: SpecialEffect = field(default_factory=SpecialEffect)
 
@@ -110,6 +119,7 @@ class Fighter:
     intent: InputIntent = field(default_factory=InputIntent)
     movement: MovementComponent = field(init=False)
     health: HealthComponent = field(default_factory=HealthComponent)
+    buffs: BuffComponent = field(default_factory=BuffComponent)
     combat: CombatComponent = field(default_factory=CombatComponent)
     animation: AnimationComponent = field(default_factory=AnimationComponent)
 
@@ -132,11 +142,14 @@ def reset_fighter(fighter: Fighter, x: float, facing: int) -> None:
     fighter.intent.punch_pressed = False
     fighter.intent.kick_pressed = False
     fighter.intent.special_pressed = False
+    fighter.intent.interact_pressed = False
     fighter.movement.x_velocity = 0.0
     fighter.movement.y_velocity = 0.0
     fighter.movement.on_ground = True
     fighter.movement.jumps_remaining = 2 if fighter.spec.ability_kind == "double_jump" else 1
     fighter.health.current = fighter.health.maximum
+    fighter.buffs.power_charges = 0
+    fighter.buffs.speed_timer = 0
     fighter.combat.attack_kind = 0
     fighter.combat.attack_timer = 0
     fighter.combat.attack_cooldown = 0
@@ -145,8 +158,10 @@ def reset_fighter(fighter: Fighter, x: float, facing: int) -> None:
     fighter.combat.hurt_timer = 0
     fighter.combat.counter_timer = 0
     fighter.combat.passive_timer = 0
+    fighter.combat.attack_boosted = False
     fighter.combat.projectile.active = False
     fighter.combat.projectile.life = 0
+    fighter.combat.projectile.boosted = False
     fighter.combat.effect.clear()
     fighter.animation.state = FighterState.IDLE
     fighter.animation.frame = 0

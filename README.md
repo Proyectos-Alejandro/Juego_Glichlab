@@ -15,8 +15,9 @@ Los dos jugadores comparten teclado. Puedes cambiar cada tecla desde **Controles
 | Patada | G | Num 2 |
 | Especial | H | Num 3 |
 | Defender | Shift izquierdo | Num 0 |
+| Interactuar | E | Num 4 |
 
-Para un teclado sin teclado numérico, pulsa **Tab** en la pantalla de controles para cambiar el esquema del jugador 2: **I / J / K / L** para moverse, **U / O** para atacar, **P** para el especial y **Shift derecho** para defender. También puedes reasignar cada acción individualmente.
+Para un teclado sin teclado numérico, pulsa **Tab** en la pantalla de controles para cambiar el esquema del jugador 2: **I / J / K / L** para moverse, **U / O** para atacar, **P** para el especial, **Shift derecho** para defender y **M** para interactuar. También puedes reasignar cada acción individualmente.
 
 En selección de luchador, cada jugador se mueve con sus teclas izquierda/derecha y confirma con su puñetazo. En la galería de mapas, izquierda/derecha recorre columnas y salto/agacharse cambia de fila; cada jugador confirma con su puñetazo. Ambos deben confirmar el mismo mapa. **Esc** vuelve a la pantalla anterior y, durante el combate, abre la pausa. El menú se navega con flechas y Enter.
 
@@ -40,6 +41,8 @@ python main.py
 - `calvitos/controls.py`: esquemas de teclado, reasignación y persistencia en la carpeta de usuario.
 - `calvitos/content.py`: datos del elenco y ocho mapas, con sus nombres, descripciones y paletas.
 - `calvitos/drawing.py`: escenarios, miniaturas, HUD y composición de los luchadores.
+- `calvitos/stage_drawing.py` y `calvitos/assets/maps/`: ilustraciones y animación ambiental de cada escenario.
+- `calvitos/arena.py`, `calvitos/systems/arena.py` y `calvitos/arena_drawing.py`: estaciones, orbes y bonificaciones.
 - `calvitos/sprites.py`: selección de poses y carga de las hojas PNG.
 - `calvitos/effect_drawing.py`: partículas, ondas y efectos de los especiales.
 - `calvitos/screens/`: menú, selección de luchador, galería de mapas, controles, combate, pausa y resultados.
@@ -52,6 +55,19 @@ El combate usa cajas de alcance simples en vez de comparar cada píxel. Los luch
 Las hojas de `calvitos/assets/sprites/` tienen 256 × 256 píxeles. Cada una contiene 16 poses de 64 × 64 organizadas en cuatro filas y cuatro columnas. La paleta es la predeterminada de Pyxel y el índice 0 es transparente al dibujar.
 
 Las poses incluyen reposo, pasos, salto, agacharse, guardia, puñetazo, patada, especial, impacto y caída. Los pasos se reproducen en sentido inverso al retroceder. Los efectos especiales se dibujan durante el combate con partículas animadas.
+
+## Escenarios y objetos interactivos
+
+Cada mapa tiene una ilustración de 384 × 224 píxeles y una capa animada con lluvia, luces, humo, agua, pétalos o luciérnagas. La galería muestra vistas de las ilustraciones. Para regenerarlas desde el código fuente, ejecuta `python tools/build_maps.py`.
+
+Durante el combate aparecen entre una y tres estaciones activas. Acércate por el suelo y pulsa **Interactuar** cuando aparezca la indicación. Cada estación dispone de una a tres cargas para todo el combate y espera tres segundos entre usos.
+
+- **Potencia** aumenta un 35 % el daño de los siguientes ataques y acumula hasta dos cargas.
+- **Impulso** aumenta la velocidad de movimiento temporalmente.
+- **Salud** recupera puntos de vida hasta el máximo del luchador.
+- **Pulso** libera una onda de energía hacia el rival.
+
+Cada 22 a 28 segundos de juego cae un orbe de energía. Lo recoge automáticamente el primer luchador que lo alcance y obtiene una o dos cargas de potencia. El orbe desaparece al recogerlo o tras unos diez segundos. Las cargas se gastan al iniciar un ataque, aunque falle. La cuenta de caídas continúa entre rondas.
 
 Para regenerar las hojas desde su código fuente y crear una vista previa:
 

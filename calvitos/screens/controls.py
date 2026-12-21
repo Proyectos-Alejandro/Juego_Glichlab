@@ -68,7 +68,7 @@ class ControlsScreen:
         pyxel.text(172, 38, "JUGADOR 1", p1_color)
         pyxel.text(267, 38, "JUGADOR 2", p2_color)
         for index, (action, label) in enumerate(ACTIONS):
-            row_y = 52 + index * 15
+            row_y = 52 + index * 13
             if index == self.action_index:
                 pyxel.rect(31, row_y - 2, 322, 13, 5)
                 pyxel.rect(31, row_y - 2, 2, 13, 10)

@@ -17,3 +17,4 @@ def read_player_inputs(fighters: list[Fighter], bindings: ControlBindings) -> No
         intent.punch_pressed = bindings.just_pressed(player_index, "punch")
         intent.kick_pressed = bindings.just_pressed(player_index, "kick")
         intent.special_pressed = bindings.just_pressed(player_index, "special")
+        intent.interact_pressed = bindings.just_pressed(player_index, "interact")
