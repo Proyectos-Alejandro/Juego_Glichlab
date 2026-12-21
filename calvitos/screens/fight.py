@@ -6,6 +6,7 @@ from ..components import Fighter, reset_fighter
 from ..content import FIGHTERS, STAGES
 from ..drawing import draw_centered, draw_fight_hud, draw_fighter, draw_panel, draw_stage
 from ..effect_drawing import draw_effects, draw_projectiles
+from ..music import fight_track_for_stage
 from ..systems import read_player_inputs, update_animation, update_combat, update_movement
 
 
@@ -13,6 +14,7 @@ class FightScreen:
     def __init__(self, p1_index: int, p2_index: int, stage_index: int | None = None) -> None:
         self.picks = (p1_index, p2_index)
         self.stage_index = (p1_index + p2_index) % len(STAGES) if stage_index is None else stage_index
+        self.music_track = fight_track_for_stage(self.stage_index)
         self.fighters = [
             Fighter(FIGHTERS[p1_index], 0, 94.0, 166.0, 1),
             Fighter(FIGHTERS[p2_index], 1, 290.0, 166.0, -1),

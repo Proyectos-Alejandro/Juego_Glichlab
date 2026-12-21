@@ -5,9 +5,12 @@ import pyxel
 from ..components import FighterState
 from ..content import FIGHTERS
 from ..drawing import draw_centered, draw_character_card, draw_panel, draw_stage
+from ..music import MENU_TRACK
 
 
 class SelectionScreen:
+    music_track = MENU_TRACK
+
     def __init__(self) -> None:
         self.picks = [0, 1]
         self.locked = [False, False]

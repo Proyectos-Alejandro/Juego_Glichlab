@@ -8,6 +8,7 @@ from ..drawing import draw_centered, draw_panel
 class PauseScreen:
     def __init__(self, fight) -> None:
         self.fight = fight
+        self.music_track = fight.music_track
         self.items = ("SEGUIR", "CONTROLES", "REINICIAR PARTIDA", "MENU PRINCIPAL")
         self.selected = 0
 

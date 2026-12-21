@@ -4,9 +4,12 @@ import pyxel
 
 from ..content import STAGES
 from ..drawing import draw_centered, draw_panel, draw_stage_preview
+from ..music import MENU_TRACK
 
 
 class MapSelectionScreen:
+    music_track = MENU_TRACK
+
     def __init__(
         self,
         fighter_indices: tuple[int, int],

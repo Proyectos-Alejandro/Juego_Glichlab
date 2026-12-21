@@ -4,9 +4,12 @@ import pyxel
 
 from ..components import FighterState
 from ..drawing import draw_centered, draw_fighter_pose, draw_panel, draw_stage
+from ..music import MENU_TRACK
 
 
 class ResultsScreen:
+    music_track = MENU_TRACK
+
     def __init__(self, fight, winner: int) -> None:
         self.fight = fight
         self.winner = winner

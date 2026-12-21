@@ -4,11 +4,13 @@ import pyxel
 
 from ..controls import ACTIONS, KEY_CANDIDATES
 from ..drawing import draw_centered, draw_panel
+from ..music import MENU_TRACK
 
 
 class ControlsScreen:
     def __init__(self, return_to) -> None:
         self.return_to = return_to
+        self.music_track = getattr(return_to, "music_track", MENU_TRACK)
         self.player = 0
         self.action_index = 0
         self.waiting = False
