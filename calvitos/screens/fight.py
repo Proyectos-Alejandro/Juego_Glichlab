@@ -7,6 +7,7 @@ from ..content import FIGHTERS, STAGES
 from ..drawing import draw_centered, draw_fight_hud, draw_fighter, draw_panel, draw_stage
 from ..effect_drawing import draw_effects, draw_projectiles
 from ..music import fight_track_for_stage
+from ..sfx import play_sfx
 from ..systems import read_player_inputs, update_animation, update_combat, update_movement
 
 
@@ -58,14 +59,36 @@ class FightScreen:
                 self.phase_timer = 85
             return
 
+        first, second = self.fighters
+        first_health = first.health.current
+        second_health = second.health.current
+        first_attack_timer = first.combat.attack_timer
+        second_attack_timer = second.combat.attack_timer
+        first_hurt_timer = first.combat.hurt_timer
+        second_hurt_timer = second.combat.hurt_timer
+        first_effect_active = first.combat.effect.active
+        second_effect_active = second.combat.effect.active
+        first_jumps_remaining = first.movement.jumps_remaining
+        second_jumps_remaining = second.movement.jumps_remaining
+
         read_player_inputs(self.fighters, app.bindings)
         update_movement(self.fighters)
+        if first.intent.jump_pressed and first.movement.jumps_remaining < first_jumps_remaining:
+            play_sfx(app, "jump")
+        if second.intent.jump_pressed and second.movement.jumps_remaining < second_jumps_remaining:
+            play_sfx(app, "jump")
         update_combat(self.fighters)
+        self._play_combat_sounds(
+            app, first, first_health, first_attack_timer, first_hurt_timer, first_effect_active
+        )
+        self._play_combat_sounds(
+            app, second, second_health, second_attack_timer, second_hurt_timer, second_effect_active
+        )
         update_animation(self.fighters)
         self.timer_frames -= 1
 
-        first_health = self.fighters[0].health.current
-        second_health = self.fighters[1].health.current
+        first_health = first.health.current
+        second_health = second.health.current
         if first_health <= 0 and second_health <= 0:
             self._finish_round(None)
         elif first_health <= 0:
@@ -79,6 +102,29 @@ class FightScreen:
                 self._finish_round(1)
             else:
                 self._finish_round(None)
+
+    @staticmethod
+    def _play_combat_sounds(
+        app,
+        fighter: Fighter,
+        previous_health: int,
+        previous_attack_timer: int,
+        previous_hurt_timer: int,
+        previous_effect_active: bool,
+    ) -> None:
+        combat = fighter.combat
+        if combat.effect.age == 0 and combat.effect.active and not previous_effect_active:
+            play_sfx(app, "special_" + fighter.spec.special_kind)
+        elif previous_attack_timer == 0 and combat.attack_timer > 0:
+            play_sfx(app, "punch" if combat.attack_kind == 1 else "kick")
+
+        if fighter.health.current < previous_health:
+            if fighter.intent.guard and fighter.movement.on_ground:
+                play_sfx(app, "guard")
+            elif combat.hurt_timer > previous_hurt_timer or not fighter.intent.guard:
+                play_sfx(app, "hit")
+        if previous_health > 0 and fighter.health.current <= 0:
+            play_sfx(app, "ko")
 
     def _finish_round(self, winner: int | None) -> None:
         self.round_winner = winner

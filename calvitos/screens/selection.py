@@ -6,6 +6,7 @@ from ..components import FighterState
 from ..content import FIGHTERS
 from ..drawing import draw_centered, draw_character_card, draw_panel, draw_stage
 from ..music import MENU_TRACK
+from ..sfx import play_sfx
 
 
 class SelectionScreen:
@@ -27,10 +28,13 @@ class SelectionScreen:
                 continue
             if app.bindings.just_pressed(player, "left"):
                 self.picks[player] = (self.picks[player] - 1) % len(FIGHTERS)
+                play_sfx(app, "ui_move")
             elif app.bindings.just_pressed(player, "right"):
                 self.picks[player] = (self.picks[player] + 1) % len(FIGHTERS)
+                play_sfx(app, "ui_move")
             if app.bindings.just_pressed(player, "punch"):
                 self.locked[player] = True
+                play_sfx(app, "ui_confirm")
 
         if self.locked[0] and self.locked[1]:
             app.selected_ids[0] = self.picks[0]

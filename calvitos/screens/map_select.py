@@ -5,6 +5,7 @@ import pyxel
 from ..content import STAGES
 from ..drawing import draw_centered, draw_panel, draw_stage_preview
 from ..music import MENU_TRACK
+from ..sfx import play_sfx
 
 
 class MapSelectionScreen:
@@ -45,8 +46,10 @@ class MapSelectionScreen:
                 changed = True
             if changed:
                 self.confirmed[player] = False
+                play_sfx(app, "ui_move")
             if app.bindings.just_pressed(player, "punch"):
                 self.confirmed[player] = True
+                play_sfx(app, "ui_confirm")
 
         if (
             self.confirmed[0]

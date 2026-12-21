@@ -43,6 +43,7 @@ python main.py
 - `calvitos/sprites.py`: selección de poses y carga de las hojas PNG.
 - `calvitos/effect_drawing.py`: partículas, ondas y efectos de los especiales.
 - `calvitos/music.py`: carga las pistas OGG una vez y las cambia según la pantalla y el mapa.
+- `calvitos/sfx.py`: sonidos arcade sintetizados para la interfaz, el movimiento y el combate.
 - `calvitos/screens/`: menú, selección de luchador, galería de mapas, controles, combate, pausa y resultados.
 - `calvitos/app.py`: inicia Pyxel y conecta la pantalla activa con sus ciclos de actualización y dibujo.
 
@@ -53,6 +54,8 @@ El combate usa cajas de alcance simples en vez de comparar cada píxel. Los luch
 Las hojas de `calvitos/assets/sprites/` tienen 256 × 256 píxeles. Cada una contiene 16 poses de 64 × 64 organizadas en cuatro filas y cuatro columnas. La paleta es la predeterminada de Pyxel y el índice 0 es transparente al dibujar.
 
 La música está en `calvitos/assets/music/`: `menu_theme.ogg` se usa fuera del combate, `fight_maps_1_4.ogg` en los cuatro primeros mapas y `fight_maps_5_8.ogg` en los cuatro últimos. La pausa y sus controles mantienen la pista del mapa actual.
+
+Los efectos de sonido se sintetizan con Pyxel y usan canales separados de la música para no interrumpirla. Incluyen navegación y confirmación de menús, saltos, puñetazos, patadas, impactos, bloqueos, KO y un sonido propio para cada especial.
 
 Las poses incluyen reposo, pasos, salto, agacharse, guardia, puñetazo, patada, especial, impacto y caída. Los pasos se reproducen en sentido inverso al retroceder. Los efectos especiales se dibujan durante el combate con partículas animadas.
 

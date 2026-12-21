@@ -5,6 +5,7 @@ import pyxel
 from ..components import FighterState
 from ..drawing import draw_centered, draw_fighter_pose, draw_panel, draw_stage
 from ..music import MENU_TRACK
+from ..sfx import play_sfx
 
 
 class ResultsScreen:
@@ -18,12 +19,14 @@ class ResultsScreen:
     def update(self, app) -> None:
         self.frame = (self.frame + 1) % 24
         if pyxel.btnp(pyxel.KEY_R):
+            play_sfx(app, "ui_confirm")
             from .map_select import MapSelectionScreen
 
             app.change_screen(
                 MapSelectionScreen(self.fight.picks, self, self.fight.stage_index)
             )
         elif pyxel.btnp(pyxel.KEY_RETURN) or pyxel.btnp(pyxel.KEY_ESCAPE):
+            play_sfx(app, "ui_confirm")
             from .menu import MenuScreen
 
             app.change_screen(MenuScreen())
