@@ -1,4 +1,4 @@
-# Calvo y los larpers
+# Mortal Larpers
 
 Juego de lucha local para dos personas, creado con Python y Pyxel. Es un prototipo original de pixel art que toma como referencia la sencillez de los arcades de lucha de 1987.
 
