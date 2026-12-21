@@ -25,10 +25,31 @@ def draw_panel(x: int, y: int, width: int, height: int, color: int = 1) -> None:
 def draw_fighter(fighter: Fighter) -> None:
     height = max(0, 166 - int(fighter.foot_y))
     draw_shadow(int(fighter.x), 167, max(5, 13 - height // 8))
+    attack_kind = fighter.combat.attack_kind
+    attack_timer = fighter.combat.attack_timer
+    advance = 0
+    vertical = 0
+    if attack_kind == 1 and attack_timer > 0:
+        if attack_timer <= 4:
+            advance = -2
+        elif attack_timer <= 7:
+            advance = attack_timer - 4
+        elif attack_timer <= 11:
+            advance = 4
+        elif attack_timer <= 15:
+            advance = max(0, 4 - (attack_timer - 11))
+    elif attack_kind == 2 and attack_timer > 0:
+        if attack_timer <= 4:
+            advance, vertical = -2, -1
+        elif attack_timer <= 8:
+            advance, vertical = 0, -2
+        elif attack_timer <= 12:
+            advance, vertical = 3, -1
+        elif attack_timer <= 17:
+            advance = 2
     draw_fighter_pose(
-        fighter.spec, int(fighter.x), int(fighter.foot_y), fighter.facing,
-        fighter.animation.state, fighter.animation.frame, fighter.combat.attack_kind,
-        fighter.combat.attack_timer,
+        fighter.spec, int(fighter.x + fighter.facing * advance), int(fighter.foot_y + vertical), fighter.facing,
+        fighter.animation.state, fighter.animation.frame, attack_kind, attack_timer,
         backwards=fighter.movement.x_velocity * fighter.facing < 0, shadow=False,
     )
 

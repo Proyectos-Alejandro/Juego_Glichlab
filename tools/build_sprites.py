@@ -1,7 +1,7 @@
-"""Genera las hojas de sprites de Calvete y sus calvitos sin dependencias externas.
+"""Crea hojas de reserva y describe las hojas de sprites del juego.
 
-Cada hoja contiene 16 fotogramas de 64 × 64 píxeles. La esquina superior
-izquierda de cada celda es transparente (índice 0 de la paleta de Pyxel).
+Las hojas pulidas que ya están en assets se conservan. Si falta una de las
+hojas principales, se genera una versión de reserva con primitivas de píxel.
 """
 
 from __future__ import annotations
@@ -22,6 +22,10 @@ INK = 1
 FRAME_NAMES = (
     "idle_0", "idle_1", "walk_0", "walk_1", "walk_2", "walk_3", "jump", "crouch",
     "guard", "punch_wind", "punch_hit", "kick", "special_wind", "special_hit", "hit", "ko",
+)
+MODERN_FRAME_NAMES = (
+    "idle_0", "idle_1", "walk_0", "walk_1", "walk_2", "walk_3", "jump", "crouch",
+    "guard", "punch_wind", "punch_mid", "punch_hit", "kick_wind", "kick_mid", "kick_hit", "ko",
 )
 SIZE = 64
 ROOT = Path(__file__).resolve().parents[1]
@@ -409,14 +413,19 @@ def pose(name, frame):
 def main():
     DESTINATION.mkdir(parents=True, exist_ok=True)
     for name in COLORS:
+        target = DESTINATION / f"{name}.png"
+        if target.exists():
+            continue
         sheet = Canvas(256, 256)
         for index, frame in enumerate(FRAME_NAMES):
             sheet.paste(pose(name, frame), (index % 4) * SIZE, (index // 4) * SIZE)
-        sheet.save(DESTINATION / f"{name}.png")
+        sheet.save(target)
     manifest = {
         "cell_size": [SIZE, SIZE], "anchor": [32, 61], "columns": 4,
         "transparent_index": 0, "frames": FRAME_NAMES,
+        "modern_frames": MODERN_FRAME_NAMES,
         "fighters": tuple(COLORS) + IMPORTED_FIGHTERS,
+        "modern_fighters": tuple(COLORS), "legacy_fighters": IMPORTED_FIGHTERS,
     }
     (DESTINATION / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
 

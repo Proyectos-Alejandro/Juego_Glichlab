@@ -27,6 +27,24 @@
     "hit",
     "ko"
   ],
+  "modern_frames": [
+    "idle_0",
+    "idle_1",
+    "walk_0",
+    "walk_1",
+    "walk_2",
+    "walk_3",
+    "jump",
+    "crouch",
+    "guard",
+    "punch_wind",
+    "punch_mid",
+    "punch_hit",
+    "kick_wind",
+    "kick_mid",
+    "kick_hit",
+    "ko"
+  ],
   "fighters": [
     "calvete",
     "calvito",
@@ -36,6 +54,19 @@
     "sombra",
     "brava",
     "rayo",
+    "tung_tung_sahur"
+  ],
+  "modern_fighters": [
+    "calvete",
+    "calvito",
+    "chispa",
+    "bigotes",
+    "tornillo",
+    "sombra",
+    "brava",
+    "rayo"
+  ],
+  "legacy_fighters": [
     "tung_tung_sahur"
   ]
 }

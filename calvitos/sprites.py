@@ -12,11 +12,19 @@ CELL = 64
 ANCHOR_X = 32
 ANCHOR_Y = 61
 FRAMES = {
+    # Hoja clásica de 16 poses, conservada para Tung Tung Sahur.
     "idle_0": 0, "idle_1": 1,
     "walk_0": 2, "walk_1": 3, "walk_2": 4, "walk_3": 5,
     "jump": 6, "crouch": 7, "guard": 8, "punch_wind": 9,
     "punch_hit": 10, "kick": 11, "special_wind": 12,
     "special_hit": 13, "hit": 14, "ko": 15,
+}
+MODERN_FRAMES = {
+    "idle_0": 0, "idle_1": 1,
+    "walk_0": 2, "walk_1": 3, "walk_2": 4, "walk_3": 5,
+    "jump": 6, "crouch": 7, "guard": 8,
+    "punch_wind": 9, "punch_mid": 10, "punch_hit": 11,
+    "kick_wind": 12, "kick_mid": 13, "kick_hit": 14, "ko": 15,
 }
 _banks: OrderedDict[str, int] = OrderedDict()
 
@@ -35,18 +43,66 @@ def sprite_bank(fighter_id: str) -> int:
     return bank
 
 
-def pose_index(state: FighterState, frame: int, attack_kind: int, attack_timer: int, backwards: bool) -> int:
+def pose_index(
+    state: FighterState,
+    frame: int,
+    attack_kind: int,
+    attack_timer: int,
+    backwards: bool,
+    fighter_id: str | None = None,
+) -> int:
+    modern = fighter_id is not None and fighter_id != "tung_tung_sahur"
+    frames = MODERN_FRAMES if modern else FRAMES
     if state == FighterState.IDLE:
-        return FRAMES[f"idle_{(frame // 12) % 2}"]
+        return frames[f"idle_{(frame // 12) % 2}"]
     if state == FighterState.WALK:
         step = (frame // 3) % 4
-        return FRAMES[f"walk_{(-step if backwards else step) % 4}"]
+        return frames[f"walk_{(-step if backwards else step) % 4}"]
     if state == FighterState.ATTACK:
+        if modern:
+            if attack_kind == 2:
+                if attack_timer < 5:
+                    return frames["kick_wind"]
+                if attack_timer < 9:
+                    return frames["kick_mid"]
+                if attack_timer < 13:
+                    return frames["kick_hit"]
+                if attack_timer < 18:
+                    return frames["kick_mid"]
+                return frames["idle_1"]
+            if attack_kind == 3:
+                if attack_timer < 6:
+                    return frames["punch_wind"]
+                if attack_timer < 10:
+                    return frames["punch_mid"]
+                return frames["punch_hit"]
+            if attack_timer < 5:
+                return frames["punch_wind"]
+            if attack_timer < 8:
+                return frames["punch_mid"]
+            if attack_timer < 12:
+                return frames["punch_hit"]
+            if attack_timer < 16:
+                return frames["punch_mid"]
+            return frames["idle_1"]
         if attack_kind == 2:
-            return FRAMES["kick"]
+            if attack_timer < 5:
+                return frames["jump"]
+            if attack_timer < 13:
+                return frames["kick"]
+            return frames["idle_1"]
         if attack_kind == 3:
-            return FRAMES["special_wind" if attack_timer < 5 else "special_hit"]
-        return FRAMES["punch_wind" if attack_timer < 4 else "punch_hit"]
+            return frames["special_wind" if attack_timer < 6 else "special_hit"]
+        if attack_timer < 6:
+            return frames["punch_wind"]
+        if attack_timer < 12:
+            return frames["punch_hit"]
+        return frames["punch_wind"]
+    if modern:
+        return frames[{
+            FighterState.JUMP: "jump", FighterState.CROUCH: "crouch", FighterState.GUARD: "guard",
+            FighterState.HIT: "guard", FighterState.KO: "ko",
+        }[state]]
     return FRAMES[{
         FighterState.JUMP: "jump", FighterState.CROUCH: "crouch", FighterState.GUARD: "guard",
         FighterState.HIT: "hit", FighterState.KO: "ko",
@@ -66,7 +122,7 @@ def draw_fighter_pose(
 ) -> None:
     if shadow:
         draw_shadow(center_x, foot_y)
-    index = pose_index(state, frame, attack_kind, attack_timer, backwards)
+    index = pose_index(state, frame, attack_kind, attack_timer, backwards, spec.id)
     bank = sprite_bank(spec.id)
     pyxel.blt(
         center_x - ANCHOR_X, foot_y - ANCHOR_Y, bank,

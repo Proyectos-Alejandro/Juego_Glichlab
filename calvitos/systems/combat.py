@@ -16,10 +16,10 @@ def _start_attack(fighter: Fighter, defender: Fighter, kind: int) -> None:
     if combat.attack_boosted:
         fighter.buffs.power_charges -= 1
     if kind == 1:
-        combat.attack_cooldown = max(10, int(16 * 1.65 / spec.speed))
+        combat.attack_cooldown = max(18, int(20 * 1.65 / spec.speed))
         return
     if kind == 2:
-        combat.attack_cooldown = max(15, int(25 * 1.65 / spec.speed))
+        combat.attack_cooldown = max(25, int(25 * 1.65 / spec.speed))
         return
 
     combat.attack_cooldown = spec.special_cooldown
@@ -151,11 +151,11 @@ def update_combat(fighters: list[Fighter]) -> None:
                 combat.attack_boosted = False
 
         if combat.attack_timer > 0:
-            if combat.attack_kind == 1 and not combat.attack_has_hit and combat.attack_timer >= 4:
+            if combat.attack_kind == 1 and not combat.attack_has_hit and combat.attack_timer >= 8:
                 if melee_connects(attacker, defender, 1):
                     apply_hit(attacker, defender, attacker.spec.punch_damage, 1.55)
                 combat.attack_has_hit = True
-            elif combat.attack_kind == 2 and not combat.attack_has_hit and combat.attack_timer >= 7:
+            elif combat.attack_kind == 2 and not combat.attack_has_hit and combat.attack_timer >= 9:
                 if melee_connects(attacker, defender, 2):
                     apply_hit(attacker, defender, attacker.spec.kick_damage, 2.0)
                 combat.attack_has_hit = True
@@ -164,9 +164,9 @@ def update_combat(fighters: list[Fighter]) -> None:
 
             combat.attack_timer += 1
             if combat.attack_kind == 1:
-                duration = 11
+                duration = 18
             elif combat.attack_kind == 2:
-                duration = 17
+                duration = 24
             else:
                 duration = 21
             if combat.attack_timer > duration:

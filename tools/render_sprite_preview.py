@@ -40,7 +40,9 @@ def main(path):
         for column, (_, state, frame) in enumerate(poses):
             left = 80 + column * 74
             pyxel.rect(left + 2, top + 3, 70, 70, 5)
-            draw_fighter_pose(spec, left + 37, top + 68, 1, state, frame, 2 if state == FighterState.ATTACK else 0)
+            attack_kind = 2 if state == FighterState.ATTACK else 0
+            attack_timer = 10 if attack_kind == 2 else 0
+            draw_fighter_pose(spec, left + 37, top + 68, 1, state, frame, attack_kind, attack_timer)
         pyxel.rect(452, top + 3, 185, 70, 5)
         # La simulación conserva las coordenadas del juego y la cámara la coloca en la lámina.
         fighter = Fighter(spec, 0, 130, 166, 1)

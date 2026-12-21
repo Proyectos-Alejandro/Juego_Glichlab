@@ -64,16 +64,18 @@ La música está en `calvitos/assets/music/`: `menu_theme.ogg` se usa fuera del 
 
 Los efectos de sonido se sintetizan con Pyxel y usan canales separados de la música para no interrumpirla. Incluyen navegación y confirmación de menús, cambio de luchador, saltos, puñetazos, patadas, impactos, bloqueos, KO y un sonido propio para cada especial.
 
-Las poses incluyen reposo, pasos, salto, agacharse, guardia, puñetazo, patada, especial, impacto y caída. Los pasos se reproducen en sentido inverso al retroceder. Los efectos especiales se dibujan durante el combate con partículas animadas.
+Los ocho luchadores originales usan hojas redibujadas con siluetas más grandes, sombreado por capas y detalles propios. Sus puñetazos recorren preparación, extensión, impacto y recuperación; las patadas recorren carga, extensión y retorno. El impacto se activa durante la extensión, y un pequeño desplazamiento del cuerpo acompaña el golpe. Tung Tung Sahur conserva su hoja original y usa una secuencia temporal de preparación, impacto y recuperación. Los pasos se reproducen en sentido inverso al retroceder.
 
 Cada impacto tiene una breve pausa, sacudida de pantalla y destello de chispas. Los golpes más fuertes producen una sacudida más marcada.
 
-Para regenerar las hojas desde su código fuente y crear una vista previa:
+Para crear hojas de reserva si falta alguna y generar una vista previa:
 
 ```bash
 python tools/build_sprites.py
 python tools/render_sprite_preview.py sprites.png
 ```
+
+El manifest indica qué luchadores usan las poses nuevas (`modern_frames`) y cuáles mantienen la hoja clásica (`legacy_fighters`). El generador conserva las hojas que ya existen.
 
 ## Escenarios y objetos interactivos
 
