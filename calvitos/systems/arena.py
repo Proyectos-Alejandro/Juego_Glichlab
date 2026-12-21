@@ -27,6 +27,7 @@ def grant_effect(
     else:
         raise ValueError(f"Bonificación desconocida: {kind}")
     arena.notices.append(ArenaNotice(fighter.x, fighter.foot_y - 52, kind))
+    arena.events.append(kind)
 
 
 def _update_pulses(arena: ArenaState, fighters: list[Fighter]) -> None:
@@ -52,6 +53,7 @@ def _update_drop(arena: ArenaState, fighters: list[Fighter]) -> None:
             arena.drop_serial += 1
             arena.drop = EnergyDrop(arena.rng.randint(45, 339), "power", arena.drop_serial,
                                     charges=arena.rng.randint(1, 2))
+            arena.events.append("drop")
         arena.next_drop = arena.rng.randint(1320, 1680)
     drop = arena.drop
     if drop is None:
@@ -76,6 +78,7 @@ def _update_drop(arena: ArenaState, fighters: list[Fighter]) -> None:
 
 
 def update_arena(arena: ArenaState, fighters: list[Fighter]) -> None:
+    arena.events.clear()
     for fighter in fighters:
         if fighter.buffs.speed_timer > 0:
             fighter.buffs.speed_timer -= 1

@@ -1,4 +1,4 @@
-# Calvete y sus calvitos
+# Mortal Larpers
 
 Juego de lucha local para dos personas, creado con Python y Pyxel. Es un prototipo original de pixel art que toma como referencia la sencillez de los arcades de lucha de 1987.
 
@@ -45,6 +45,8 @@ python main.py
 - `calvitos/arena.py`, `calvitos/systems/arena.py` y `calvitos/arena_drawing.py`: estaciones, orbes y bonificaciones.
 - `calvitos/sprites.py`: selección de poses y carga de las hojas PNG.
 - `calvitos/effect_drawing.py`: partículas, ondas y efectos de los especiales.
+- `calvitos/music.py`: carga las pistas OGG una vez y las cambia según la pantalla y el mapa.
+- `calvitos/sfx.py`: sonidos arcade sintetizados para la interfaz, el movimiento y el combate.
 - `calvitos/screens/`: menú, selección de luchador, galería de mapas, controles, combate, pausa y resultados.
 - `calvitos/app.py`: inicia Pyxel y conecta la pantalla activa con sus ciclos de actualización y dibujo.
 
@@ -54,7 +56,18 @@ El combate usa cajas de alcance simples en vez de comparar cada píxel. Los luch
 
 Las hojas de `calvitos/assets/sprites/` tienen 256 × 256 píxeles. Cada una contiene 16 poses de 64 × 64 organizadas en cuatro filas y cuatro columnas. La paleta es la predeterminada de Pyxel y el índice 0 es transparente al dibujar.
 
+La música está en `calvitos/assets/music/`: `menu_theme.ogg` se usa fuera del combate, `fight_maps_1_4.ogg` en los cuatro primeros mapas y `fight_maps_5_8.ogg` en los cuatro últimos. La pausa y sus controles mantienen la pista del mapa actual.
+
+Los efectos de sonido se sintetizan con Pyxel y usan canales separados de la música para no interrumpirla. Incluyen navegación y confirmación de menús, saltos, puñetazos, patadas, impactos, bloqueos, KO y un sonido propio para cada especial.
+
 Las poses incluyen reposo, pasos, salto, agacharse, guardia, puñetazo, patada, especial, impacto y caída. Los pasos se reproducen en sentido inverso al retroceder. Los efectos especiales se dibujan durante el combate con partículas animadas.
+
+Para regenerar las hojas desde su código fuente y crear una vista previa:
+
+```bash
+python tools/build_sprites.py
+python tools/render_sprite_preview.py sprites.png
+```
 
 ## Escenarios y objetos interactivos
 
@@ -67,14 +80,7 @@ Durante el combate aparecen entre una y tres estaciones activas. Acércate por e
 - **Salud** recupera puntos de vida hasta el máximo del luchador.
 - **Pulso** libera una onda de energía hacia el rival.
 
-Cada 22 a 28 segundos de juego cae un orbe de energía. Lo recoge automáticamente el primer luchador que lo alcance y obtiene una o dos cargas de potencia. El orbe desaparece al recogerlo o tras unos diez segundos. Las cargas se gastan al iniciar un ataque, aunque falle. La cuenta de caídas continúa entre rondas.
-
-Para regenerar las hojas desde su código fuente y crear una vista previa:
-
-```bash
-python tools/build_sprites.py
-python tools/render_sprite_preview.py sprites.png
-```
+Cada 22 a 28 segundos de juego cae un orbe de energía. Lo recoge automáticamente el primer luchador que lo alcance y obtiene una o dos cargas de potencia. El orbe desaparece al recogerlo o tras unos diez segundos. Las cargas se gastan al iniciar un ataque, aunque falle. La cuenta de caídas continúa entre rondas. Las estaciones y las caídas tienen señales sonoras propias.
 
 Para ejecutar las pruebas:
 

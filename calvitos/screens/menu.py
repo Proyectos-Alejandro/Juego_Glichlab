@@ -5,9 +5,13 @@ import pyxel
 from ..content import FIGHTERS
 from ..drawing import draw_centered, draw_panel, draw_stage, draw_fighter_pose
 from ..components import FighterState
+from ..music import MENU_TRACK
+from ..sfx import play_sfx
 
 
 class MenuScreen:
+    music_track = MENU_TRACK
+
     def __init__(self) -> None:
         self.items = ("JUGAR", "CONTROLES", "SALIR")
         self.selected = 0
@@ -17,11 +21,14 @@ class MenuScreen:
         self.frame = (self.frame + 1) % 24
         if pyxel.btnp(pyxel.KEY_UP):
             self.selected = (self.selected - 1) % len(self.items)
+            play_sfx(app, "ui_move")
         elif pyxel.btnp(pyxel.KEY_DOWN):
             self.selected = (self.selected + 1) % len(self.items)
+            play_sfx(app, "ui_move")
         if pyxel.btnp(pyxel.KEY_ESCAPE) or pyxel.btnp(pyxel.KEY_Q):
             pyxel.quit()
         if pyxel.btnp(pyxel.KEY_RETURN) or pyxel.btnp(pyxel.KEY_SPACE):
+            play_sfx(app, "ui_confirm")
             if self.selected == 0:
                 from .selection import SelectionScreen
 

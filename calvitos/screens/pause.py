@@ -3,23 +3,29 @@
 import pyxel
 
 from ..drawing import draw_centered, draw_panel
+from ..sfx import play_sfx
 
 
 class PauseScreen:
     def __init__(self, fight) -> None:
         self.fight = fight
+        self.music_track = fight.music_track
         self.items = ("SEGUIR", "CONTROLES", "REINICIAR PARTIDA", "MENU PRINCIPAL")
         self.selected = 0
 
     def update(self, app) -> None:
         if pyxel.btnp(pyxel.KEY_ESCAPE):
+            play_sfx(app, "ui_confirm")
             app.change_screen(self.fight)
             return
         if pyxel.btnp(pyxel.KEY_UP):
             self.selected = (self.selected - 1) % len(self.items)
+            play_sfx(app, "ui_move")
         elif pyxel.btnp(pyxel.KEY_DOWN):
             self.selected = (self.selected + 1) % len(self.items)
+            play_sfx(app, "ui_move")
         if pyxel.btnp(pyxel.KEY_RETURN):
+            play_sfx(app, "ui_confirm")
             if self.selected == 0:
                 app.change_screen(self.fight)
             elif self.selected == 1:

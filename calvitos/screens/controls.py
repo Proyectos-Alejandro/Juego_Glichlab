@@ -4,11 +4,14 @@ import pyxel
 
 from ..controls import ACTIONS, KEY_CANDIDATES
 from ..drawing import draw_centered, draw_panel
+from ..music import MENU_TRACK
+from ..sfx import play_sfx
 
 
 class ControlsScreen:
     def __init__(self, return_to) -> None:
         self.return_to = return_to
+        self.music_track = getattr(return_to, "music_track", MENU_TRACK)
         self.player = 0
         self.action_index = 0
         self.waiting = False
@@ -21,6 +24,7 @@ class ControlsScreen:
         if self.waiting:
             if pyxel.btnp(pyxel.KEY_ESCAPE):
                 self.waiting = False
+                play_sfx(app, "ui_confirm")
                 return
             for _label, key in KEY_CANDIDATES:
                 if pyxel.btnp(key):
@@ -31,32 +35,41 @@ class ControlsScreen:
                         self.message = "ESA TECLA YA ESTA ASIGNADA"
                     self.message_timer = 75
                     self.waiting = False
+                    play_sfx(app, "ui_confirm")
                     break
             return
 
         if pyxel.btnp(pyxel.KEY_ESCAPE):
+            play_sfx(app, "ui_confirm")
             app.change_screen(self.return_to)
             return
         if pyxel.btnp(pyxel.KEY_UP):
             self.action_index = (self.action_index - 1) % len(ACTIONS)
+            play_sfx(app, "ui_move")
         elif pyxel.btnp(pyxel.KEY_DOWN):
             self.action_index = (self.action_index + 1) % len(ACTIONS)
+            play_sfx(app, "ui_move")
         if pyxel.btnp(pyxel.KEY_LEFT):
             self.player = 0
+            play_sfx(app, "ui_move")
         elif pyxel.btnp(pyxel.KEY_RIGHT):
             self.player = 1
+            play_sfx(app, "ui_move")
         if pyxel.btnp(pyxel.KEY_TAB):
+            play_sfx(app, "ui_confirm")
             if app.bindings.toggle_p2_layout():
                 self.message = "ESQUEMA DE P2 CAMBIADO"
             else:
                 self.message = "EL ESQUEMA CHOCA CON TECLAS DE P1"
             self.message_timer = 75
         if pyxel.btnp(pyxel.KEY_R):
+            play_sfx(app, "ui_confirm")
             app.bindings.restore_defaults()
             self.message = "CONTROLES PREDETERMINADOS"
             self.message_timer = 75
         if pyxel.btnp(pyxel.KEY_RETURN) or pyxel.btnp(pyxel.KEY_SPACE):
             self.waiting = True
+            play_sfx(app, "ui_confirm")
 
     def draw(self, app) -> None:
         pyxel.cls(0)

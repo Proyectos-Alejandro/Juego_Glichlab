@@ -71,6 +71,7 @@ class ArenaState:
     drop_serial: int = 0
     pulses: list[EnergyPulse] = field(default_factory=list)
     notices: list[ArenaNotice] = field(default_factory=list)
+    events: list[str] = field(default_factory=list)
 
     def __post_init__(self) -> None:
         enabled = set(self.rng.sample(range(3), self.rng.randint(1, 3)))
@@ -88,6 +89,7 @@ class ArenaState:
         self.drop = None
         self.pulses.clear()
         self.notices.clear()
+        self.events.clear()
 
     def nearest_station(self, x: float, distance: float = 20) -> Station | None:
         nearby = [s for s in self.stations if s.available and abs(s.x - x) <= distance]
