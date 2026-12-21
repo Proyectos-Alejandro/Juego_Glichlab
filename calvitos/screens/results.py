@@ -15,9 +15,11 @@ class ResultsScreen:
     def update(self, app) -> None:
         self.frame = (self.frame + 1) % 24
         if pyxel.btnp(pyxel.KEY_R):
-            from .fight import FightScreen
+            from .map_select import MapSelectionScreen
 
-            app.change_screen(FightScreen(*self.fight.picks))
+            app.change_screen(
+                MapSelectionScreen(self.fight.picks, self, self.fight.stage_index)
+            )
         elif pyxel.btnp(pyxel.KEY_RETURN) or pyxel.btnp(pyxel.KEY_ESCAPE):
             from .menu import MenuScreen
 

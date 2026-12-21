@@ -3,7 +3,7 @@
 import pyxel
 
 from ..components import FighterState
-from ..content import FIGHTERS, STAGES
+from ..content import FIGHTERS
 from ..drawing import draw_centered, draw_character_card, draw_panel, draw_stage
 
 
@@ -32,13 +32,12 @@ class SelectionScreen:
         if self.locked[0] and self.locked[1]:
             app.selected_ids[0] = self.picks[0]
             app.selected_ids[1] = self.picks[1]
-            from .fight import FightScreen
+            from .map_select import MapSelectionScreen
 
-            app.change_screen(FightScreen(self.picks[0], self.picks[1]))
+            app.change_screen(MapSelectionScreen(tuple(self.picks), self))
 
     def draw(self, app) -> None:
-        stage_index = (self.picks[0] + self.picks[1]) % len(STAGES)
-        draw_stage(stage_index)
+        draw_stage(0)
         draw_centered(8, "ELIGE TU LUCHADOR", 10)
         p1_left = app.bindings.label(0, "left")
         p1_right = app.bindings.label(0, "right")
@@ -67,8 +66,7 @@ class SelectionScreen:
         pyxel.text(204, 190, "HAB " + second.ability_name.upper(), 7)
         pyxel.text(34, 201, first.motivation[:34], 6)
         pyxel.text(204, 201, second.motivation[:34], 6)
-        stage = STAGES[stage_index]
-        pyxel.text(25, 211, stage.name + " - " + stage.subtitle.upper(), stage.accent)
+        pyxel.text(25, 211, "SIGUIENTE: ELEGIR EL MAPA DEL COMBATE", 10)
         confirm_text = (
             "P1 " + app.bindings.label(0, "punch") + " / P2 "
             + app.bindings.label(1, "punch") + ": CONFIRMAR    ESC: VOLVER"

@@ -9,9 +9,9 @@ from ..systems import read_player_inputs, update_animation, update_combat, updat
 
 
 class FightScreen:
-    def __init__(self, p1_index: int, p2_index: int) -> None:
+    def __init__(self, p1_index: int, p2_index: int, stage_index: int | None = None) -> None:
         self.picks = (p1_index, p2_index)
-        self.stage_index = (p1_index + p2_index) % len(STAGES)
+        self.stage_index = (p1_index + p2_index) % len(STAGES) if stage_index is None else stage_index
         self.fighters = [
             Fighter(FIGHTERS[p1_index], 0, 94.0, 166.0, 1),
             Fighter(FIGHTERS[p2_index], 1, 290.0, 166.0, -1),
