@@ -1,0 +1,45 @@
+"""Pausa del combate."""
+
+import pyxel
+
+from ..drawing import draw_centered, draw_panel
+
+
+class PauseScreen:
+    def __init__(self, fight) -> None:
+        self.fight = fight
+        self.items = ("SEGUIR", "CONTROLES", "REINICIAR PARTIDA", "MENU PRINCIPAL")
+        self.selected = 0
+
+    def update(self, app) -> None:
+        if pyxel.btnp(pyxel.KEY_ESCAPE):
+            app.change_screen(self.fight)
+            return
+        if pyxel.btnp(pyxel.KEY_UP):
+            self.selected = (self.selected - 1) % len(self.items)
+        elif pyxel.btnp(pyxel.KEY_DOWN):
+            self.selected = (self.selected + 1) % len(self.items)
+        if pyxel.btnp(pyxel.KEY_RETURN):
+            if self.selected == 0:
+                app.change_screen(self.fight)
+            elif self.selected == 1:
+                from .controls import ControlsScreen
+
+                app.change_screen(ControlsScreen(self))
+            elif self.selected == 2:
+                from .fight import FightScreen
+
+                app.change_screen(FightScreen(*self.fight.picks))
+            else:
+                from .menu import MenuScreen
+
+                app.change_screen(MenuScreen())
+
+    def draw(self, app) -> None:
+        self.fight.draw(app)
+        draw_panel(102, 43, 180, 122, 1)
+        draw_centered(53, "PAUSA", 10)
+        for index, item in enumerate(self.items):
+            marker = ">" if index == self.selected else " "
+            pyxel.text(129, 76 + index * 17, marker + " " + item, 10 if index == self.selected else 7)
+        draw_centered(150, "ESC: VOLVER AL COMBATE", 6)

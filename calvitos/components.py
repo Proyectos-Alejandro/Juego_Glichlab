@@ -1,0 +1,124 @@
+"""Componentes simples que describen el estado mutable de cada luchador."""
+
+from dataclasses import dataclass, field
+from enum import Enum, auto
+
+from .content import FighterSpec
+
+
+class FighterState(Enum):
+    IDLE = auto()
+    WALK = auto()
+    JUMP = auto()
+    CROUCH = auto()
+    ATTACK = auto()
+    GUARD = auto()
+    HIT = auto()
+    KO = auto()
+
+
+@dataclass(slots=True)
+class InputIntent:
+    horizontal: int = 0
+    jump_pressed: bool = False
+    crouch: bool = False
+    guard: bool = False
+    punch_pressed: bool = False
+    kick_pressed: bool = False
+    special_pressed: bool = False
+
+
+@dataclass(slots=True)
+class MovementComponent:
+    speed: float
+    x_velocity: float = 0.0
+    y_velocity: float = 0.0
+    on_ground: bool = True
+    jumps_remaining: int = 1
+
+
+@dataclass(slots=True)
+class HealthComponent:
+    current: int = 100
+    maximum: int = 100
+
+
+@dataclass(slots=True)
+class ProjectileComponent:
+    active: bool = False
+    x: float = 0.0
+    y: float = 0.0
+    velocity_x: float = 0.0
+    life: int = 0
+    damage: int = 0
+    color: int = 10
+
+
+@dataclass(slots=True)
+class CombatComponent:
+    attack_kind: int = 0  # 0 ninguno, 1 puño, 2 patada, 3 especial
+    attack_timer: int = 0
+    attack_cooldown: int = 0
+    attack_has_hit: bool = False
+    attack_hits: int = 0
+    hurt_timer: int = 0
+    counter_timer: int = 0
+    passive_timer: int = 0
+    projectile: ProjectileComponent = field(default_factory=ProjectileComponent)
+
+
+@dataclass(slots=True)
+class AnimationComponent:
+    state: FighterState = FighterState.IDLE
+    frame: int = 0
+
+
+@dataclass(slots=True)
+class Fighter:
+    spec: FighterSpec
+    player: int
+    x: float
+    foot_y: float
+    facing: int
+    intent: InputIntent = field(default_factory=InputIntent)
+    movement: MovementComponent = field(init=False)
+    health: HealthComponent = field(default_factory=HealthComponent)
+    combat: CombatComponent = field(default_factory=CombatComponent)
+    animation: AnimationComponent = field(default_factory=AnimationComponent)
+
+    def __post_init__(self) -> None:
+        self.movement = MovementComponent(self.spec.speed)
+        self.health.maximum = self.spec.max_health
+        self.health.current = self.spec.max_health
+        self.movement.jumps_remaining = 2 if self.spec.ability_kind == "double_jump" else 1
+
+
+def reset_fighter(fighter: Fighter, x: float, facing: int) -> None:
+    """Reutiliza los componentes al reiniciar una ronda."""
+    fighter.x = x
+    fighter.foot_y = 166.0
+    fighter.facing = facing
+    fighter.intent.horizontal = 0
+    fighter.intent.jump_pressed = False
+    fighter.intent.crouch = False
+    fighter.intent.guard = False
+    fighter.intent.punch_pressed = False
+    fighter.intent.kick_pressed = False
+    fighter.intent.special_pressed = False
+    fighter.movement.x_velocity = 0.0
+    fighter.movement.y_velocity = 0.0
+    fighter.movement.on_ground = True
+    fighter.movement.jumps_remaining = 2 if fighter.spec.ability_kind == "double_jump" else 1
+    fighter.health.current = fighter.health.maximum
+    fighter.combat.attack_kind = 0
+    fighter.combat.attack_timer = 0
+    fighter.combat.attack_cooldown = 0
+    fighter.combat.attack_has_hit = False
+    fighter.combat.attack_hits = 0
+    fighter.combat.hurt_timer = 0
+    fighter.combat.counter_timer = 0
+    fighter.combat.passive_timer = 0
+    fighter.combat.projectile.active = False
+    fighter.combat.projectile.life = 0
+    fighter.animation.state = FighterState.IDLE
+    fighter.animation.frame = 0
