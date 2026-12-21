@@ -28,11 +28,16 @@ def projectile_connects(projectile, defender: Fighter) -> bool:
     return -15.0 <= horizontal_distance <= 15.0 and abs(target_y - projectile.y) <= 17.0
 
 
-def apply_hit(attacker: Fighter, defender: Fighter, damage: int, push: float) -> None:
+def apply_hit(
+    attacker: Fighter, defender: Fighter, damage: int, push: float, push_direction: int | None = None
+) -> None:
+    direction = attacker.facing if push_direction is None else push_direction
     if defender.health.current <= 0:
         return
     if defender.combat.counter_timer > 0:
         defender.combat.counter_timer = 0
+        effect = defender.combat.effect
+        effect.duration = min(effect.duration, effect.age + 6)
         attacker.health.current -= defender.spec.special_damage
         if attacker.health.current < 0:
             attacker.health.current = 0
@@ -47,7 +52,7 @@ def apply_hit(attacker: Fighter, defender: Fighter, damage: int, push: float) ->
     guarded = (
         defender.intent.guard
         and defender.movement.on_ground
-        and defender.facing == -attacker.facing
+        and defender.facing == -direction
     )
     if guarded:
         if defender.spec.ability_kind == "iron_guard":
@@ -72,4 +77,4 @@ def apply_hit(attacker: Fighter, defender: Fighter, damage: int, push: float) ->
     defender.health.current -= damage
     if defender.health.current < 0:
         defender.health.current = 0
-    defender.movement.x_velocity = attacker.facing * push
+    defender.movement.x_velocity = direction * push

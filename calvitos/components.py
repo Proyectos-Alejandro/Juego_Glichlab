@@ -55,6 +55,32 @@ class ProjectileComponent:
 
 
 @dataclass(slots=True)
+class SpecialEffect:
+    """Posición inicial y edad del efecto visual de un especial."""
+
+    x: float = 0.0
+    foot_y: float = 0.0
+    facing: int = 1
+    age: int = 0
+    duration: int = 0
+
+    @property
+    def active(self) -> bool:
+        return self.age < self.duration
+
+    def start(self, fighter: "Fighter", duration: int) -> None:
+        self.x, self.foot_y, self.facing = fighter.x, fighter.foot_y, fighter.facing
+        self.age, self.duration = 0, duration
+
+    def advance(self) -> None:
+        if self.active:
+            self.age += 1
+
+    def clear(self) -> None:
+        self.age = self.duration = 0
+
+
+@dataclass(slots=True)
 class CombatComponent:
     attack_kind: int = 0  # 0 ninguno, 1 puño, 2 patada, 3 especial
     attack_timer: int = 0
@@ -65,6 +91,7 @@ class CombatComponent:
     counter_timer: int = 0
     passive_timer: int = 0
     projectile: ProjectileComponent = field(default_factory=ProjectileComponent)
+    effect: SpecialEffect = field(default_factory=SpecialEffect)
 
 
 @dataclass(slots=True)
@@ -120,5 +147,6 @@ def reset_fighter(fighter: Fighter, x: float, facing: int) -> None:
     fighter.combat.passive_timer = 0
     fighter.combat.projectile.active = False
     fighter.combat.projectile.life = 0
+    fighter.combat.effect.clear()
     fighter.animation.state = FighterState.IDLE
     fighter.animation.frame = 0

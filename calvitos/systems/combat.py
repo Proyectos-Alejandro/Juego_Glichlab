@@ -2,6 +2,7 @@
 
 from ..components import Fighter
 from .collision import apply_hit, melee_connects, projectile_connects, special_connects
+from .effects import EFFECT_DURATION, FIRE_EXPANSION_FRAMES, fire_ring_radius
 
 
 def _start_attack(fighter: Fighter, defender: Fighter, kind: int) -> None:
@@ -20,12 +21,16 @@ def _start_attack(fighter: Fighter, defender: Fighter, kind: int) -> None:
 
     combat.attack_cooldown = spec.special_cooldown
     special = spec.special_kind
+    combat.effect.start(fighter, EFFECT_DURATION[special])
     if special == "counter":
         combat.counter_timer = 48
         combat.attack_timer = 0
         combat.attack_kind = 0
         return
-    if special == "heal_burst":
+    if special == "dash" and fighter.movement.on_ground:
+        fighter.movement.y_velocity = -2.4
+        fighter.movement.on_ground = False
+    elif special == "heal_burst":
         fighter.health.current = min(fighter.health.maximum, fighter.health.current + 16)
     elif special == "teleport":
         fighter.x = defender.x - fighter.facing * 28.0
@@ -78,15 +83,20 @@ def _update_special(attacker: Fighter, defender: Fighter) -> None:
     spec = attacker.spec
     frame = combat.attack_timer
 
+    if spec.special_kind == "fire_ring":
+        if not combat.attack_has_hit:
+            radius = fire_ring_radius(spec.special_range, combat.effect.age)
+            dx = defender.x - attacker.x
+            dy = (defender.foot_y - attacker.foot_y) / 0.65
+            if dx * dx + dy * dy <= (radius + 6) ** 2:
+                apply_hit(attacker, defender, spec.special_damage, 2.2, 1 if dx >= 0 else -1)
+                combat.attack_has_hit = True
+            elif combat.effect.age >= FIRE_EXPANSION_FRAMES:
+                combat.attack_has_hit = True
+        return
+
     if spec.special_kind == "dash" and frame <= 5:
         _update_dash(attacker, defender)
-
-    if spec.special_kind == "flurry":
-        if frame in (4, 8, 12) and combat.attack_hits < 3:
-            if special_connects(attacker, defender):
-                apply_hit(attacker, defender, max(1, spec.special_damage // 3), 0.75)
-            combat.attack_hits += 1
-        return
 
     if combat.attack_has_hit:
         return
@@ -122,6 +132,7 @@ def update_combat(fighters: list[Fighter]) -> None:
         attacker = fighters[attacker_index]
         defender = fighters[1 - attacker_index]
         combat = attacker.combat
+        combat.effect.advance()
         _update_passive(attacker)
 
         if combat.attack_cooldown > 0:
@@ -148,8 +159,6 @@ def update_combat(fighters: list[Fighter]) -> None:
             if combat.attack_kind == 1:
                 duration = 11
             elif combat.attack_kind == 2:
-                duration = 17
-            elif attacker.spec.special_kind == "flurry":
                 duration = 17
             else:
                 duration = 21

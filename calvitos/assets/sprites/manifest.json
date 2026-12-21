@@ -1,0 +1,40 @@
+{
+  "cell_size": [
+    64,
+    64
+  ],
+  "anchor": [
+    32,
+    61
+  ],
+  "columns": 4,
+  "transparent_index": 0,
+  "frames": [
+    "idle_0",
+    "idle_1",
+    "walk_0",
+    "walk_1",
+    "walk_2",
+    "walk_3",
+    "jump",
+    "crouch",
+    "guard",
+    "punch_wind",
+    "punch_hit",
+    "kick",
+    "special_wind",
+    "special_hit",
+    "hit",
+    "ko"
+  ],
+  "fighters": [
+    "calvete",
+    "calvito",
+    "chispa",
+    "bigotes",
+    "tornillo",
+    "sombra",
+    "brava",
+    "rayo"
+  ]
+}

@@ -78,8 +78,8 @@ FIGHTERS = (
         ending="La Chispa usa el premio para reparar el viejo taller del barrio.",
         main_color=11, trim_color=8, skin_color=15, hair_color=10, speed=2.35,
         max_health=78, punch_damage=4, kick_damage=6, punch_range=22, kick_range=29,
-        special_kind="flurry", special_name="Pirueta triple", special_damage=13,
-        special_range=31, special_cooldown=52, special_speed=0, special_life=0,
+        special_kind="fire_ring", special_name="Onda de fuego", special_damage=15,
+        special_range=54, special_cooldown=60, special_speed=0, special_life=0,
         ability_name="Ritmo", ability_kind="quick_recovery",
     ),
     FighterSpec(

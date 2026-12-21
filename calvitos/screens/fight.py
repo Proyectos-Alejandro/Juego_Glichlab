@@ -4,7 +4,8 @@ import pyxel
 
 from ..components import Fighter, reset_fighter
 from ..content import FIGHTERS, STAGES
-from ..drawing import draw_centered, draw_fight_hud, draw_fighter, draw_panel, draw_projectiles, draw_stage
+from ..drawing import draw_centered, draw_fight_hud, draw_fighter, draw_panel, draw_stage
+from ..effect_drawing import draw_effects, draw_projectiles
 from ..systems import read_player_inputs, update_animation, update_combat, update_movement
 
 
@@ -99,9 +100,11 @@ class FightScreen:
     def draw(self, app) -> None:
         draw_stage(self.stage_index)
         draw_fight_hud(self.fighters, self.round_number, self.wins, self.timer_frames)
+        draw_effects(self.fighters, foreground=False)
         draw_fighter(self.fighters[0])
         draw_fighter(self.fighters[1])
         draw_projectiles(self.fighters)
+        draw_effects(self.fighters, foreground=True)
         if self.phase == "intro":
             draw_panel(44, 53, 296, 50, 1)
             if self.phase_timer > 35:

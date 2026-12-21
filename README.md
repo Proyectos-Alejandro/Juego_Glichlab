@@ -39,23 +39,44 @@ python main.py
 - `calvitos/systems/animation.py`: estado visual derivado del combate y el movimiento.
 - `calvitos/controls.py`: esquemas de teclado, reasignación y persistencia en la carpeta de usuario.
 - `calvitos/content.py`: datos del elenco y escenarios. Las estadísticas y el estilo cambian por personaje; los sistemas de combate son compartidos.
-- `calvitos/drawing.py`: escenarios, luchadores, HUD y elementos pixelados dibujados con Pyxel, sin recursos externos.
+- `calvitos/drawing.py`: escenarios, HUD y composición de los luchadores.
+- `calvitos/sprites.py`: selección de poses y carga de las hojas PNG.
+- `calvitos/effect_drawing.py`: partículas, ondas y efectos de los especiales.
 - `calvitos/screens/`: menú, selección, controles, combate, pausa y resultados.
 - `calvitos/app.py`: inicia Pyxel y conecta la pantalla activa con sus ciclos de actualización y dibujo.
 
-El combate usa cajas de alcance simples en vez de comparar cada píxel. Los luchadores, componentes y controles se crean al empezar una partida; durante el ciclo normal se actualizan en el sitio. Los fondos y sprites se dibujan con llamadas directas a Pyxel y no se cargan recursos repetidamente.
+El combate usa cajas de alcance simples en vez de comparar cada píxel. Los luchadores, componentes y controles se crean al empezar una partida. Las hojas de sprites se cargan en los bancos de Pyxel y se reutilizan mientras están visibles.
+
+## Sprites y efectos
+
+Las hojas de `calvitos/assets/sprites/` tienen 256 × 256 píxeles. Cada una contiene 16 poses de 64 × 64 organizadas en cuatro filas y cuatro columnas. La paleta es la predeterminada de Pyxel y el índice 0 es transparente al dibujar.
+
+Las poses incluyen reposo, pasos, salto, agacharse, guardia, puñetazo, patada, especial, impacto y caída. Los pasos se reproducen en sentido inverso al retroceder. Los efectos especiales se dibujan durante el combate con partículas animadas.
+
+Para regenerar las hojas desde su código fuente y crear una vista previa:
+
+```bash
+python tools/build_sprites.py
+python tools/render_sprite_preview.py sprites.png
+```
+
+Para ejecutar las pruebas:
+
+```bash
+python -m unittest discover -s tests
+```
 
 ## Elenco
 
 La selección recorre ocho luchadores. Cada uno tiene salud, velocidad, daño y alcance propios, una habilidad pasiva y un especial con comportamiento distinto.
 
-- **Calvete**: equilibrado, resistente al final del combate; su onda cruza media pantalla.
-- **El Calvito**: veloz y ligero; carga con un golpe corto hacia delante.
-- **La Chispa**: poca salud, gran velocidad; enlaza tres impactos y recupera antes sus ataques.
-- **Don Bigotes**: mucha salud y guardia fuerte; prepara un contraataque.
-- **El Tornillo**: lento, duro y potente; golpea el suelo con una onda amplia.
-- **Sombra**: veloz y frágil; puede saltar dos veces y aparece junto al rival.
-- **Dona Brava**: resistente; recupera salud poco a poco y cura parte de la suya con su especial.
-- **Rayo**: equilibrado; dispara una descarga rápida que gana fuerza con Sobrecarga.
+- **Calvete** usa Onda de campeón, una onda expansiva dorada que avanza por la pantalla.
+- **El Calvito** usa Rebote del barrio, una carga con salto corto y estelas de partículas.
+- **La Chispa** usa Onda de fuego, que se expande a su alrededor y daña a quien alcance.
+- **Don Bigotes** usa Muro de bigotes, un escudo que permite contraatacar.
+- **El Tornillo** usa Temblor del puerto, una onda que alcanza a rivales en el suelo.
+- **Sombra** usa Paso fantasma y deja siluetas durante su desplazamiento. Puede saltar dos veces.
+- **Doña Brava** usa Abrazo del barrio, que recupera salud y crea una ráfaga cercana.
+- **Rayo** usa Descarga azul, un proyectil eléctrico que gana fuerza con Sobrecarga.
 
 Las rivalidades, motivaciones y finales aparecen en las presentaciones de combate, los escenarios y la pantalla de victoria. Las rondas son al mejor de tres. La ventana interna usa 384x224 píxeles, la resolución de la captura arcade de referencia.
