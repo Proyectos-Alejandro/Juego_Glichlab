@@ -18,7 +18,7 @@ Los dos jugadores comparten teclado. Puedes cambiar cada tecla desde **Controles
 
 Para un teclado sin teclado numérico, pulsa **Tab** en la pantalla de controles para cambiar el esquema del jugador 2: **I / J / K / L** para moverse, **U / O** para atacar, **P** para el especial y **Shift derecho** para defender. También puedes reasignar cada acción individualmente.
 
-En selección, cada jugador se mueve con sus teclas izquierda/derecha y confirma con su puñetazo. Durante el combate, **Esc** abre la pausa. El menú se navega con flechas y Enter.
+En selección de luchador, cada jugador se mueve con sus teclas izquierda/derecha y confirma con su puñetazo. En la galería de mapas, izquierda/derecha recorre columnas y salto/agacharse cambia de fila; cada jugador confirma con su puñetazo. Ambos deben confirmar el mismo mapa. **Esc** vuelve a la pantalla anterior y, durante el combate, abre la pausa. El menú se navega con flechas y Enter.
 
 ## Ejecutar
 
@@ -38,11 +38,11 @@ python main.py
 - `calvitos/systems/combat.py`: ataques, ventanas activas, defensa y proyectiles especiales.
 - `calvitos/systems/animation.py`: estado visual derivado del combate y el movimiento.
 - `calvitos/controls.py`: esquemas de teclado, reasignación y persistencia en la carpeta de usuario.
-- `calvitos/content.py`: datos del elenco y escenarios. Las estadísticas y el estilo cambian por personaje; los sistemas de combate son compartidos.
-- `calvitos/drawing.py`: escenarios, HUD y composición de los luchadores.
+- `calvitos/content.py`: datos del elenco y ocho mapas, con sus nombres, descripciones y paletas.
+- `calvitos/drawing.py`: escenarios, miniaturas, HUD y composición de los luchadores.
 - `calvitos/sprites.py`: selección de poses y carga de las hojas PNG.
 - `calvitos/effect_drawing.py`: partículas, ondas y efectos de los especiales.
-- `calvitos/screens/`: menú, selección, controles, combate, pausa y resultados.
+- `calvitos/screens/`: menú, selección de luchador, galería de mapas, controles, combate, pausa y resultados.
 - `calvitos/app.py`: inicia Pyxel y conecta la pantalla activa con sus ciclos de actualización y dibujo.
 
 El combate usa cajas de alcance simples en vez de comparar cada píxel. Los luchadores, componentes y controles se crean al empezar una partida. Las hojas de sprites se cargan en los bancos de Pyxel y se reutilizan mientras están visibles.
@@ -79,4 +79,15 @@ La selección recorre ocho luchadores. Cada uno tiene salud, velocidad, daño y 
 - **Doña Brava** usa Abrazo del barrio, que recupera salud y crea una ráfaga cercana.
 - **Rayo** usa Descarga azul, un proyectil eléctrico que gana fuerza con Sobrecarga.
 
-Las rivalidades, motivaciones y finales aparecen en las presentaciones de combate, los escenarios y la pantalla de victoria. Las rondas son al mejor de tres. La ventana interna usa 384x224 píxeles, la resolución de la captura arcade de referencia.
+Las rivalidades, motivaciones y finales aparecen en las presentaciones de combate, los escenarios y la pantalla de victoria. Los mapas disponibles son:
+
+- **Dojo tradicional**: madera, tatami y faroles.
+- **Calle urbana de noche**: edificios, neones y asfalto mojado.
+- **Mercado iluminado**: puestos, toldos y guirnaldas.
+- **Zona industrial**: acero, tuberías y señales de alarma.
+- **Costa al atardecer**: sol bajo, agua y muelle.
+- **Azotea lluviosa**: antenas, lluvia y reflejos.
+- **Plaza del festival**: puerta del santuario y faroles.
+- **Bosque del dojo**: pinos en capas y bruma.
+
+La galería enseña una miniatura de cada mapa y una vista ampliada de la elección de cada jugador. En una revancha o al reiniciar, vuelve a abrirse con el último mapa preseleccionado. Todos conservan el mismo suelo y límites; sus capas y texturas quedan al fondo para que los luchadores sigan siendo legibles. Las rondas son al mejor de tres. La ventana interna usa 384x224 píxeles, la resolución de la captura arcade de referencia.
