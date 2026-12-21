@@ -37,12 +37,17 @@ class FighterSpec:
 
 @dataclass(frozen=True, slots=True)
 class StageSpec:
+    id: str
     name: str
+    short_name: str
     subtitle: str
+    description: str
+    kind: str
     sky: int
     wall: int
     floor: int
     accent: int
+    light: int
 
 
 FIGHTERS = (
@@ -145,7 +150,36 @@ FIGHTERS = (
 )
 
 STAGES = (
-    StageSpec("GIMNASIO DEL BARRIO", "Aqui empezo todo", 1, 5, 3, 10),
-    StageSpec("MERCADO NOCTURNO", "La ultima luz sigue encendida", 1, 4, 3, 9),
-    StageSpec("AZOTEA DEL TALLER", "La ciudad mira desde abajo", 1, 1, 5, 12),
+    StageSpec(
+        "dojo", "DOJO TRADICIONAL", "DOJO", "Aqui empezo todo",
+        "Madera, tatami y faroles calidos.", "dojo", 1, 4, 3, 10, 9,
+    ),
+    StageSpec(
+        "street", "CALLE URBANA DE NOCHE", "CALLE", "Neones en la lluvia",
+        "Neones frios sobre asfalto mojado.", "street", 1, 1, 5, 12, 10,
+    ),
+    StageSpec(
+        "market", "MERCADO ILUMINADO", "MERCADO", "La ultima luz sigue encendida",
+        "Toldos, puestos y guirnaldas vivas.", "market", 1, 4, 3, 9, 10,
+    ),
+    StageSpec(
+        "industrial", "ZONA INDUSTRIAL", "INDUSTRIA", "El turno de medianoche",
+        "Acero, tuberias y luces de alarma.", "industrial", 0, 5, 5, 9, 10,
+    ),
+    StageSpec(
+        "coast", "COSTA AL ATARDECER", "COSTA", "La marea trae otro reto",
+        "Sol bajo, espuma y muelle de madera.", "coast", 8, 4, 5, 10, 9,
+    ),
+    StageSpec(
+        "rooftop", "AZOTEA LLUVIOSA", "AZOTEA", "La ciudad mira desde abajo",
+        "Lluvia fina, charcos y antenas.", "rooftop", 1, 1, 5, 12, 12,
+    ),
+    StageSpec(
+        "festival", "PLAZA DEL FESTIVAL", "FESTIVAL", "Una pelea entre faroles",
+        "Faroles rojos y puestos de comida.", "festival", 1, 4, 3, 8, 10,
+    ),
+    StageSpec(
+        "forest", "BOSQUE DEL DOJO", "BOSQUE", "El camino de la colina",
+        "Pinos en capas y bruma de dojo.", "forest", 1, 3, 5, 11, 12,
+    ),
 )

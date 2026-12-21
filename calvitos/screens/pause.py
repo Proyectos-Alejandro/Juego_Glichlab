@@ -27,9 +27,11 @@ class PauseScreen:
 
                 app.change_screen(ControlsScreen(self))
             elif self.selected == 2:
-                from .fight import FightScreen
+                from .map_select import MapSelectionScreen
 
-                app.change_screen(FightScreen(*self.fight.picks))
+                app.change_screen(
+                    MapSelectionScreen(self.fight.picks, self, self.fight.stage_index)
+                )
             else:
                 from .menu import MenuScreen
 
