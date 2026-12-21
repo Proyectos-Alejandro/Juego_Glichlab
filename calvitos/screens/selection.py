@@ -45,11 +45,16 @@ class SelectionScreen:
 
     def draw(self, app) -> None:
         draw_stage(0)
+        pyxel.rect(0, 0, 384, 30, 0)
+        pyxel.rect(12, 6, 3, 12, 10)
+        pyxel.rect(369, 6, 3, 12, 12)
         draw_centered(8, "ELIGE TU LUCHADOR", 10)
         p1_left = app.bindings.label(0, "left")
         p1_right = app.bindings.label(0, "right")
         p2_left = app.bindings.label(1, "left")
         p2_right = app.bindings.label(1, "right")
+        pyxel.rect(10, 23, 82, 10, 1)
+        pyxel.rect(292, 23, 82, 10, 1)
         pyxel.text(14, 24, "P1 " + p1_left + "/" + p1_right, 10)
         pyxel.text(298, 24, "P2 " + p2_left + "/" + p2_right, 12)
         draw_character_card(

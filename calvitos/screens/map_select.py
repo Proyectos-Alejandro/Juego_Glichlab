@@ -68,6 +68,8 @@ class MapSelectionScreen:
 
     def draw(self, app) -> None:
         pyxel.cls(0)
+        pyxel.rect(0, 0, 384, 1, 10)
+        pyxel.rect(0, 23, 384, 1, 5)
         draw_centered(5, "ELIGE EL ESCENARIO", 10)
         for player in range(2):
             controls = (
@@ -88,6 +90,8 @@ class MapSelectionScreen:
             border_color = 10 if p1_selected else 12 if p2_selected else 5
             pyxel.rect(card_x, card_y, 86, 44, 1)
             pyxel.rectb(card_x, card_y, 86, 44, border_color)
+            if p1_selected or p2_selected:
+                pyxel.rect(card_x + 2, card_y + 2, 82, 1, border_color)
             draw_stage_preview(stage_index, card_x + 3, card_y + 3, 80, 27)
             pyxel.text(card_x + 5, card_y + 33, stage.short_name, 7)
             if p1_selected:

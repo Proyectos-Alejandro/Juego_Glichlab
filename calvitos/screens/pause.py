@@ -46,8 +46,15 @@ class PauseScreen:
     def draw(self, app) -> None:
         self.fight.draw(app)
         draw_panel(102, 43, 180, 122, 1)
-        draw_centered(53, "PAUSA", 10)
+        pyxel.rect(106, 47, 172, 2, 10)
+        draw_centered(56, "PAUSA", 10)
+        draw_centered(68, "COMBATE DETENIDO", 6)
         for index, item in enumerate(self.items):
-            marker = ">" if index == self.selected else " "
-            pyxel.text(129, 76 + index * 17, marker + " " + item, 10 if index == self.selected else 7)
-        draw_centered(150, "ESC: VOLVER AL COMBATE", 6)
+            row_y = 88 + index * 16
+            selected = index == self.selected
+            if selected:
+                pyxel.rect(116, row_y - 3, 152, 13, 5)
+                pyxel.rect(116, row_y - 3, 3, 13, 10)
+            marker = ">" if selected else "-"
+            pyxel.text(126, row_y, marker + " " + item, 10 if selected else 7)
+        draw_centered(151, "ENTER: ELEGIR   ESC: SEGUIR", 6)

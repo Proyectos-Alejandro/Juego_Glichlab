@@ -45,7 +45,7 @@ class SpriteTests(unittest.TestCase):
                 for frame in range(16):
                     x, y = (frame % 4) * 64, (frame // 4) * 64
                     self.assertTrue(any(any(row[x:x + 64]) for row in rows[y:y + 64]), frame)
-        self.assertEqual(len(contents), 8)
+        self.assertEqual(len(contents), len(FIGHTERS))
         self.assertEqual(set(FRAMES.values()), set(range(16)))
 
     def test_animation_selection(self):

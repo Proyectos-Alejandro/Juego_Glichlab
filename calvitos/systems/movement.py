@@ -8,6 +8,8 @@ LEFT_LIMIT = 25.0
 RIGHT_LIMIT = 359.0
 GRAVITY = 0.27
 JUMP_SPEED = -5.35
+MIN_FIGHTER_GAP = 18.0
+GROUND_COLLISION_HEIGHT = 32.0
 
 
 def update_movement(fighters: list[Fighter]) -> None:
@@ -47,16 +49,26 @@ def update_movement(fighters: list[Fighter]) -> None:
     first = fighters[0]
     second = fighters[1]
     distance = second.x - first.x
-    if distance < 18.0:
+    vertical_distance = abs(second.foot_y - first.foot_y)
+    if abs(distance) < MIN_FIGHTER_GAP and vertical_distance <= GROUND_COLLISION_HEIGHT:
+        order = 1.0 if distance >= 0.0 else -1.0
         midpoint = (first.x + second.x) * 0.5
-        first.x = midpoint - 9.0
-        second.x = midpoint + 9.0
-        if first.x < LEFT_LIMIT:
-            first.x = LEFT_LIMIT
-            second.x = LEFT_LIMIT + 18.0
-        if second.x > RIGHT_LIMIT:
-            second.x = RIGHT_LIMIT
-            first.x = RIGHT_LIMIT - 18.0
+        first.x = midpoint - order * MIN_FIGHTER_GAP * 0.5
+        second.x = midpoint + order * MIN_FIGHTER_GAP * 0.5
+        if order > 0.0:
+            if first.x < LEFT_LIMIT:
+                first.x = LEFT_LIMIT
+                second.x = LEFT_LIMIT + MIN_FIGHTER_GAP
+            if second.x > RIGHT_LIMIT:
+                second.x = RIGHT_LIMIT
+                first.x = RIGHT_LIMIT - MIN_FIGHTER_GAP
+        else:
+            if second.x < LEFT_LIMIT:
+                second.x = LEFT_LIMIT
+                first.x = LEFT_LIMIT + MIN_FIGHTER_GAP
+            if first.x > RIGHT_LIMIT:
+                first.x = RIGHT_LIMIT
+                second.x = RIGHT_LIMIT - MIN_FIGHTER_GAP
 
     if first.x <= second.x:
         first.facing = 1

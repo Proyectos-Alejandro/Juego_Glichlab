@@ -53,6 +53,7 @@ COLORS = {
     "brava": Colors(4, 9, 15, 4, 9, 10, 1, 2, 13, 10, 14),
     "rayo": Colors(4, 9, 15, 5, 10, 7, 1, 5, 12, 3, 7),
 }
+IMPORTED_FIGHTERS = ("tung_tung_sahur",)
 
 
 class Canvas:
@@ -414,7 +415,8 @@ def main():
         sheet.save(DESTINATION / f"{name}.png")
     manifest = {
         "cell_size": [SIZE, SIZE], "anchor": [32, 61], "columns": 4,
-        "transparent_index": 0, "frames": FRAME_NAMES, "fighters": tuple(COLORS),
+        "transparent_index": 0, "frames": FRAME_NAMES,
+        "fighters": tuple(COLORS) + IMPORTED_FIGHTERS,
     }
     (DESTINATION / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
 

@@ -33,6 +33,10 @@ class FighterSpec:
     special_life: int
     ability_name: str
     ability_kind: str
+    finish_style: str
+    fatality_name: str
+    fatality_line: str
+    victory_line: str
 
 
 @dataclass(frozen=True, slots=True)
@@ -62,6 +66,9 @@ FIGHTERS = (
         special_kind="wave", special_name="Onda de campeon", special_damage=15,
         special_range=84, special_cooldown=68, special_speed=3.6, special_life=40,
         ability_name="Coraje", ability_kind="comeback",
+        finish_style="champion", fatality_name="GOLPE DEL CAMPEON",
+        fatality_line="La onda del titulo lo derriba entre destellos dorados.",
+        victory_line="Levanta el cinturon y saluda a su gimnasio.",
     ),
     FighterSpec(
         id="calvito", name="EL CALVITO", title="EL RIVAL QUE FALTABA", style="Contraataque veloz",
@@ -74,6 +81,9 @@ FIGHTERS = (
         special_kind="dash", special_name="Rebote del barrio", special_damage=14,
         special_range=34, special_cooldown=56, special_speed=5.8, special_life=1,
         ability_name="Paso ligero", ability_kind="light_footed",
+        finish_style="rebound", fatality_name="REBOTE FINAL",
+        fatality_line="Cruza la arena en un ultimo rebote y queda KO.",
+        victory_line="Da una voltereta y firma su propio nombre.",
     ),
     FighterSpec(
         id="chispa", name="LA CHISPA", title="REINA DE LA AZOTEA", style="Patadas acrobaticas",
@@ -86,6 +96,9 @@ FIGHTERS = (
         special_kind="fire_ring", special_name="Onda de fuego", special_damage=15,
         special_range=54, special_cooldown=60, special_speed=0, special_life=0,
         ability_name="Ritmo", ability_kind="quick_recovery",
+        finish_style="fire", fatality_name="LLUVIA DE BRASAS",
+        fatality_line="Un aro de chispas la envuelve hasta dejarla KO.",
+        victory_line="Salta entre chispas y dedica el triunfo al taller.",
     ),
     FighterSpec(
         id="bigotes", name="DON BIGOTES", title="GUARDIAN DEL BARRIO", style="Guardia pesada",
@@ -98,6 +111,9 @@ FIGHTERS = (
         special_kind="counter", special_name="Muro de bigotes", special_damage=17,
         special_range=42, special_cooldown=78, special_speed=0, special_life=0,
         ability_name="Guardia ferrea", ability_kind="iron_guard",
+        finish_style="moustache", fatality_name="BIGOTE ESTELAR",
+        fatality_line="Un giro de bigote dorado lo aturde con elegancia.",
+        victory_line="Se alisa el bigote mientras el barrio aplaude.",
     ),
     FighterSpec(
         id="tornillo", name="EL TORNILLO", title="PESO PESADO DEL PUERTO", style="Luchador colosal",
@@ -110,6 +126,9 @@ FIGHTERS = (
         special_kind="quake", special_name="Temblor del puerto", special_damage=21,
         special_range=88, special_cooldown=86, special_speed=0, special_life=0,
         ability_name="Ancla", ability_kind="anchor",
+        finish_style="quake", fatality_name="TEMBLOR DEL PUERTO",
+        fatality_line="El ultimo temblor le quita el equilibrio y lo derriba.",
+        victory_line="Golpea el suelo y ofrece abrir el taller a todos.",
     ),
     FighterSpec(
         id="sombra", name="SOMBRA", title="NADIE VE SU LLEGADA", style="Asaltos aereos",
@@ -122,6 +141,9 @@ FIGHTERS = (
         special_kind="teleport", special_name="Paso fantasma", special_damage=15,
         special_range=34, special_cooldown=61, special_speed=0, special_life=0,
         ability_name="Doble salto", ability_kind="double_jump",
+        finish_style="shadow", fatality_name="PASO FANTASMA",
+        fatality_line="Tres sombras la confunden antes del golpe final.",
+        victory_line="Desaparece y reaparece con la llave del dojo.",
     ),
     FighterSpec(
         id="brava", name="DONA BRAVA", title="CORAZON DEL GIMNASIO", style="Boxeo tecnico",
@@ -134,6 +156,9 @@ FIGHTERS = (
         special_kind="heal_burst", special_name="Abrazo del barrio", special_damage=10,
         special_range=48, special_cooldown=90, special_speed=0, special_life=0,
         ability_name="Aguante", ability_kind="toughness_regen",
+        finish_style="heart", fatality_name="ABRAZO DEL BARRIO",
+        fatality_line="Un abrazo de luces la deja KO sin un rasguno.",
+        victory_line="Abraza al rival y reparte la comida de la victoria.",
     ),
     FighterSpec(
         id="rayo", name="RAYO", title="EL RETADOR ELECTRICO", style="Combate electrico",
@@ -146,6 +171,25 @@ FIGHTERS = (
         special_kind="bolt", special_name="Descarga azul", special_damage=17,
         special_range=100, special_cooldown=64, special_speed=6.2, special_life=48,
         ability_name="Sobrecarga", ability_kind="charged_shot",
+        finish_style="lightning", fatality_name="DESCARGA FINAL",
+        fatality_line="Una descarga azul lo tumba entre rayos electricos.",
+        victory_line="Alza el guante y enciende la cancha del barrio.",
+    ),
+    FighterSpec(
+        id="tung_tung_sahur", name="TUNG TUNG SAHUR", title="TAMBOR DE LA MADRUGADA",
+        style="Golpes de kentongan",
+        motivation="Despertar al barrio a tiempo para el sahur.", rivalry_id="calvete",
+        rivalry_line="Tres golpes y nadie se queda dormido.",
+        intro="Si ignoras tres golpes, el Tambor de la Madrugada ya esta aqui.",
+        ending="Tras la final, reparte el desayuno y guarda la maza junto al kentongan.",
+        main_color=9, trim_color=10, skin_color=14, hair_color=4, speed=1.55,
+        max_health=114, punch_damage=7, kick_damage=9, punch_range=26, kick_range=32,
+        special_kind="quake", special_name="Pulso de kentongan", special_damage=18,
+        special_range=72, special_cooldown=82, special_speed=0, special_life=0,
+        ability_name="Madera maciza", ability_kind="toughness",
+        finish_style="drum", fatality_name="LLAMADA DE SAHUR",
+        fatality_line="Un ultimo golpe de kentongan sacude toda la arena.",
+        victory_line="Hace sonar el kentongan y despierta a todo el barrio.",
     ),
 )
 

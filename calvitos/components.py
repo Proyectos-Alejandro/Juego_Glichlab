@@ -110,6 +110,15 @@ class AnimationComponent:
 
 
 @dataclass(slots=True)
+class KnockoutComponent:
+    active: bool = False
+    age: int = 0
+    start_x: float = 0.0
+    start_y: float = 166.0
+    direction: int = 1
+
+
+@dataclass(slots=True)
 class Fighter:
     spec: FighterSpec
     player: int
@@ -122,6 +131,7 @@ class Fighter:
     buffs: BuffComponent = field(default_factory=BuffComponent)
     combat: CombatComponent = field(default_factory=CombatComponent)
     animation: AnimationComponent = field(default_factory=AnimationComponent)
+    knockout: KnockoutComponent = field(default_factory=KnockoutComponent)
 
     def __post_init__(self) -> None:
         self.movement = MovementComponent(self.spec.speed)
@@ -165,3 +175,5 @@ def reset_fighter(fighter: Fighter, x: float, facing: int) -> None:
     fighter.combat.effect.clear()
     fighter.animation.state = FighterState.IDLE
     fighter.animation.frame = 0
+    fighter.knockout.active = False
+    fighter.knockout.age = 0

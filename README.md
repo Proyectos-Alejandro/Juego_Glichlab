@@ -19,6 +19,8 @@ Los dos jugadores comparten teclado. Puedes cambiar cada tecla desde **Controles
 
 El jugador 2 usa por defecto **J / L** para moverse, **I** para saltar, **K** para agacharse, **U / O** para atacar, **P** para el especial, **Shift derecho** para defender y **M** para interactuar. En la pantalla de controles, pulsa **Tab** para alternar al esquema con teclado numérico. También puedes reasignar cada acción individualmente.
 
+Durante el combate puedes saltar por encima del rival y cambiar de lado. Los luchadores se orientan hacia su oponente, así que también puedes atacarlo desde detrás.
+
 En selección de luchador, cada jugador se mueve con sus teclas izquierda/derecha y confirma con su puñetazo. En la galería de mapas, izquierda/derecha recorre columnas y salto/agacharse cambia de fila; cada jugador confirma con su puñetazo. Ambos deben confirmar el mismo mapa. **Esc** vuelve a la pantalla anterior y, durante el combate, abre la pausa. El menú se navega con flechas y Enter.
 
 ## Ejecutar
@@ -30,6 +32,8 @@ python -m pip install -r requirements.txt
 python main.py
 ```
 
+También puedes abrir `juego.html` en el navegador. El archivo incluye el juego y carga el runtime web oficial de Pyxel desde su CDN, por lo que necesita conexión a internet.
+
 ## Arquitectura
 
 - `calvitos/components.py`: estado del luchador y componentes reutilizables de movimiento, salud, combate, animación e intención de entrada.
@@ -39,12 +43,12 @@ python main.py
 - `calvitos/systems/combat.py`: ataques, ventanas activas, defensa y proyectiles especiales.
 - `calvitos/systems/animation.py`: estado visual derivado del combate y el movimiento.
 - `calvitos/controls.py`: esquemas de teclado, reasignación y persistencia en la carpeta de usuario.
-- `calvitos/content.py`: datos del elenco y ocho mapas, con sus nombres, descripciones y paletas.
+- `calvitos/content.py`: datos del elenco y ocho mapas, con sus nombres, descripciones, remates y celebraciones.
 - `calvitos/drawing.py`: escenarios, miniaturas, HUD y composición de los luchadores.
 - `calvitos/stage_drawing.py` y `calvitos/assets/maps/`: ilustraciones y animación ambiental de cada escenario.
 - `calvitos/arena.py`, `calvitos/systems/arena.py` y `calvitos/arena_drawing.py`: estaciones, orbes y bonificaciones.
 - `calvitos/sprites.py`: selección de poses y carga de las hojas PNG.
-- `calvitos/effect_drawing.py`: partículas, ondas y efectos de los especiales.
+- `calvitos/effect_drawing.py`: partículas, ondas, remates finales y efectos de los especiales.
 - `calvitos/music.py`: carga las pistas OGG una vez y las cambia según la pantalla y el mapa.
 - `calvitos/sfx.py`: sonidos arcade sintetizados para la interfaz, el movimiento y el combate.
 - `calvitos/screens/`: menú, selección de luchador, galería de mapas, controles, combate, pausa y resultados.
@@ -61,6 +65,8 @@ La música está en `calvitos/assets/music/`: `menu_theme.ogg` se usa fuera del 
 Los efectos de sonido se sintetizan con Pyxel y usan canales separados de la música para no interrumpirla. Incluyen navegación y confirmación de menús, cambio de luchador, saltos, puñetazos, patadas, impactos, bloqueos, KO y un sonido propio para cada especial.
 
 Las poses incluyen reposo, pasos, salto, agacharse, guardia, puñetazo, patada, especial, impacto y caída. Los pasos se reproducen en sentido inverso al retroceder. Los efectos especiales se dibujan durante el combate con partículas animadas.
+
+Cada impacto tiene una breve pausa, sacudida de pantalla y destello de chispas. Los golpes más fuertes producen una sacudida más marcada.
 
 Para regenerar las hojas desde su código fuente y crear una vista previa:
 
@@ -90,7 +96,7 @@ python -m unittest discover -s tests
 
 ## Elenco
 
-La selección recorre ocho luchadores. Cada uno tiene salud, velocidad, daño y alcance propios, una habilidad pasiva y un especial con comportamiento distinto.
+La selección recorre nueve luchadores. Cada uno tiene salud, velocidad, daño y alcance propios, una habilidad pasiva y un especial con comportamiento distinto.
 
 - **Calvete** usa Onda de campeón, una onda expansiva dorada que avanza por la pantalla.
 - **El Calvito** usa Rebote del barrio, una carga con salto corto y estelas de partículas.
@@ -100,6 +106,7 @@ La selección recorre ocho luchadores. Cada uno tiene salud, velocidad, daño y 
 - **Sombra** usa Paso fantasma y deja siluetas durante su desplazamiento. Puede saltar dos veces.
 - **Doña Brava** usa Abrazo del barrio, que recupera salud y crea una ráfaga cercana.
 - **Rayo** usa Descarga azul, un proyectil eléctrico que gana fuerza con Sobrecarga.
+- **Tung Tung Sahur** golpea con su maza y libera el Pulso de kentongan; su Madera maciza reduce el daño recibido.
 
 Las rivalidades, motivaciones y finales aparecen en las presentaciones de combate, los escenarios y la pantalla de victoria. Los mapas disponibles son:
 
@@ -113,3 +120,5 @@ Las rivalidades, motivaciones y finales aparecen en las presentaciones de combat
 - **Bosque del dojo**: pinos en capas y bruma.
 
 La galería enseña una miniatura de cada mapa y una vista ampliada de la elección de cada jugador. En una revancha o al reiniciar, vuelve a abrirse con el último mapa preseleccionado. Todos conservan el mismo suelo y límites; sus capas y texturas quedan al fondo para que los luchadores sigan siendo legibles. Las rondas son al mejor de tres. La ventana interna usa 384x224 píxeles, la resolución de la captura arcade de referencia.
+
+En un KO aparece un rótulo breve sobre el luchador caído, que rebota por el aire antes de tocar el suelo. El impacto deja una salpicadura pixelada. Si ese KO decide la partida, se muestra un remate acorde con el personaje derrotado; la pantalla final anima una celebración propia del campeón y enseña sus líneas de victoria y cierre.

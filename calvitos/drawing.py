@@ -76,6 +76,8 @@ def draw_character_card(spec, x: int, y: int, selected: bool, locked: bool, play
     color = 10 if selected else 5
     pyxel.rect(x, y, 142, 113, 1)
     pyxel.rectb(x, y, 142, 113, color)
+    pyxel.rect(x + 2, y + 2, 138, 2, color)
+    pyxel.rect(x + 2, y + 109, 138, 2, 5)
     pyxel.text(x + 7, y + 7, player_label, color)
     draw_fighter_pose(spec, x + 71, y + 69, 1, FighterState.IDLE, 0, 0)
     pyxel.text(x + 8, y + 85, spec.name, 7)
