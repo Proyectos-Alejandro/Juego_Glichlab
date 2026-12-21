@@ -1,2 +1,61 @@
-# calvete-y-sus-calvitos
-pa juego e calos
+# Calvete y sus calvitos
+
+Juego de lucha local para dos personas, creado con Python y Pyxel. Es un prototipo original de pixel art que toma como referencia la sencillez de los arcades de lucha de 1987.
+
+## Controles
+
+Los dos jugadores comparten teclado. Puedes cambiar cada tecla desde **Controles** en el menú y guardar el cambio para próximas sesiones.
+
+| Acción | Jugador 1 | Jugador 2 (teclado numérico) |
+|---|---|---|
+| Moverse | A / D | Flechas izquierda / derecha |
+| Saltar | W | Flecha arriba |
+| Agacharse | S | Flecha abajo |
+| Puñetazo | F | Num 1 |
+| Patada | G | Num 2 |
+| Especial | H | Num 3 |
+| Defender | Shift izquierdo | Num 0 |
+
+Para un teclado sin teclado numérico, pulsa **Tab** en la pantalla de controles para cambiar el esquema del jugador 2: **I / J / K / L** para moverse, **U / O** para atacar, **P** para el especial y **Shift derecho** para defender. También puedes reasignar cada acción individualmente.
+
+En selección, cada jugador se mueve con sus teclas izquierda/derecha y confirma con su puñetazo. Durante el combate, **Esc** abre la pausa. El menú se navega con flechas y Enter.
+
+## Ejecutar
+
+Necesitas Python 3.10 o posterior. Instala Pyxel y ejecuta el punto de entrada:
+
+```bash
+python -m pip install -r requirements.txt
+python main.py
+```
+
+## Arquitectura
+
+- `calvitos/components.py`: estado del luchador y componentes reutilizables de movimiento, salud, combate, animación e intención de entrada.
+- `calvitos/systems/input.py`: lectura de controles.
+- `calvitos/systems/movement.py`: movimiento, salto, gravedad y separación de los luchadores.
+- `calvitos/systems/collision.py`: comprobaciones de alcance y aplicación del daño.
+- `calvitos/systems/combat.py`: ataques, ventanas activas, defensa y proyectiles especiales.
+- `calvitos/systems/animation.py`: estado visual derivado del combate y el movimiento.
+- `calvitos/controls.py`: esquemas de teclado, reasignación y persistencia en la carpeta de usuario.
+- `calvitos/content.py`: datos del elenco y escenarios. Las estadísticas y el estilo cambian por personaje; los sistemas de combate son compartidos.
+- `calvitos/drawing.py`: escenarios, luchadores, HUD y elementos pixelados dibujados con Pyxel, sin recursos externos.
+- `calvitos/screens/`: menú, selección, controles, combate, pausa y resultados.
+- `calvitos/app.py`: inicia Pyxel y conecta la pantalla activa con sus ciclos de actualización y dibujo.
+
+El combate usa cajas de alcance simples en vez de comparar cada píxel. Los luchadores, componentes y controles se crean al empezar una partida; durante el ciclo normal se actualizan en el sitio. Los fondos y sprites se dibujan con llamadas directas a Pyxel y no se cargan recursos repetidamente.
+
+## Elenco
+
+La selección recorre ocho luchadores. Cada uno tiene salud, velocidad, daño y alcance propios, una habilidad pasiva y un especial con comportamiento distinto.
+
+- **Calvete**: equilibrado, resistente al final del combate; su onda cruza media pantalla.
+- **El Calvito**: veloz y ligero; carga con un golpe corto hacia delante.
+- **La Chispa**: poca salud, gran velocidad; enlaza tres impactos y recupera antes sus ataques.
+- **Don Bigotes**: mucha salud y guardia fuerte; prepara un contraataque.
+- **El Tornillo**: lento, duro y potente; golpea el suelo con una onda amplia.
+- **Sombra**: veloz y frágil; puede saltar dos veces y aparece junto al rival.
+- **Dona Brava**: resistente; recupera salud poco a poco y cura parte de la suya con su especial.
+- **Rayo**: equilibrado; dispara una descarga rápida que gana fuerza con Sobrecarga.
+
+Las rivalidades, motivaciones y finales aparecen en las presentaciones de combate, los escenarios y la pantalla de victoria. Las rondas son al mejor de tres. La ventana interna usa 384x224 píxeles, la resolución de la captura arcade de referencia.
