@@ -2,6 +2,12 @@
 
 Juego de lucha local para dos personas, creado con Python y Pyxel. Es un prototipo original de pixel art que toma como referencia la sencillez de los arcades de lucha de 1987.
 
+![Combate entre Calvete y Rayo en la Plaza del festival](docs/img/combate.gif)
+
+| Nueve luchadores | Ocho mapas |
+|---|---|
+| ![Pantalla de selección de luchador](docs/img/luchadores.png) | ![Galería de mapas](docs/img/mapas.png) |
+
 ## Controles
 
 Los dos jugadores comparten teclado. Puedes cambiar cada tecla desde **Controles** en el menú y guardar el cambio para próximas sesiones.
