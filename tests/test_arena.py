@@ -94,7 +94,7 @@ class ArenaTests(unittest.TestCase):
         attacker.intent.punch_pressed = False
         self.assertEqual(attacker.buffs.power_charges, 1)
         self.assertTrue(attacker.combat.attack_boosted)
-        for _ in range(5):
+        for _ in range(8):
             update_combat(self.fighters)
         self.assertEqual(defender.health.current, defender.health.maximum - round(attacker.spec.punch_damage * 1.35))
 

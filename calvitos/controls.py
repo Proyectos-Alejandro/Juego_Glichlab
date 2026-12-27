@@ -83,6 +83,8 @@ class ControlBindings:
         try:
             data = json.loads(self.path.read_text(encoding="utf-8"))
             raw_players = data.get("players", ())
+            layout = data.get("p2_layout", "custom")
+            migrated = False
             for player_index in range(2):
                 if player_index >= len(raw_players):
                     continue
@@ -101,10 +103,9 @@ class ControlBindings:
                     )
                 ):
                     self.players[1] = dict(DEFAULT_P2_NO_NUMPAD)
-                    self.p2_layout = "no_numpad"
-                    self.save()
-                    return
-            self.p2_layout = data.get("p2_layout", "custom")
+                    layout = "no_numpad"
+                    migrated = True
+            self.p2_layout = layout
             # Los perfiles anteriores no incluyen la acción de interacción.
             for player_index in range(2):
                 raw_map = raw_players[player_index] if player_index < len(raw_players) else {}
@@ -120,6 +121,8 @@ class ControlBindings:
                     (key for key in (preferred, *(key for _, key in KEY_CANDIDATES)) if key not in used),
                     preferred,
                 )
+            if migrated:
+                self.save()
         except (OSError, ValueError, TypeError, AttributeError):
             return
 
